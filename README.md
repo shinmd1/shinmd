@@ -6,7 +6,7 @@
 ## 구성
 - **1. 원리·구조** — 핵심 요약(AI 추천을 타는 4가지 필수 조건), SEO에서 GEO/AEO로 바뀐 검색 환경 비교표, AI 추천 시스템 구조도
 - **2. 핵심 점검표** — 내 쇼핑몰 AI 추천 준비도 10항목 자가 점검(진행률 저장)
-- **3. 복붙 코딩 4종** — 상품 JSON-LD, llms.txt, FAQPage 스키마, robots.txt(AI 봇 허용)
+- **3. 복붙 코딩 4종** — 상품 JSON-LD, llms.txt, FAQPage 스키마, robots.txt(AI 봇 허용 + 보안 분리용 `/ai-catalog/` 전용 링크 팁)
 
 ## 보기
 https://shinmd1.github.io/shinmd/
