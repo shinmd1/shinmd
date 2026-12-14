@@ -250,6 +250,25 @@
 
   <!-- TAB 3: 복붙 코딩 4종 -->
   <section class="panel" id="panel-code">
+    <div class="card" style="border-color:var(--accent); background:var(--accent-soft)">
+      <h2>💡 사용 방법 · AI에게 내 제품용으로 커스텀하기 <span class="badge">복붙 10초 완성</span></h2>
+      <p style="margin-bottom:10px">아래 4가지 코드는 이해를 돕기 위한 <b>예시(세제)</b>입니다. 아래 <b>프롬프트</b>를 복사해 <b>챗GPT·피클·클로드</b>에 내 상품 정보만 채워 보내면, 내 쇼핑몰에 맞는 코드로 바로 바꿔 줍니다.</p>
+      <div class="code-wrap">
+        <pre id="code-prompt">아래 AI 쇼핑 추천(GEO) 코드 4종(JSON-LD, llms.txt, FAQPage, robots.txt)을 내 상품에 맞게 커스텀해 줘.
+
+- 브랜드명 / 도메인: [예: 신MD / https://내쇼핑몰.com]
+- 대표 상품명 / 가격 / 핵심 스펙(용량·성분·소재): [여기에 입력]
+- 타겟 고객 (누구에게 추천?): [예: 민감성 피부, 1인가구]
+- 고객이 자주 묻는 질문 2가지: [여기에 입력]
+
+위 정보로 바로 복사해서 쓸 수 있게 코드 블록으로 뽑아줘.</pre>
+        <div class="copy-hint" style="display:flex; align-items:center; justify-content:flex-end; gap:8px">
+          <span id="prompt-copy-state" style="font-weight:700; color:var(--green)"></span>
+          <button type="button" id="copy-prompt-btn" style="appearance:none;border:0;background:var(--accent);color:#fff;padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer">📋 프롬프트 복사하기</button>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h2>① 상품 구조화 데이터 (JSON-LD) <span class="badge">필수 1순위</span></h2>
       <p class="muted">자사몰(카페24·아임웹·직접 코딩) 상품 페이지 <code>&lt;head&gt;</code> 태그 안에 넣는 코드야. AI가 가격·재고·평점·특징을 정확히 읽게 해줘.</p>
@@ -415,6 +434,64 @@ document.getElementById("tabs").addEventListener("click", (e) => {
 });
 
 renderChecks();
+
+/* ── 3번 탭 프롬프트 복사 ──
+   클립보드 API를 못 쓰는 브라우저(구형·인앱 브라우저)는 자동 선택으로 넘어가
+   길게 눌러 복사하도록 안내한다. 버튼이 아무 일도 안 하는 상태를 만들지 않는다. */
+(function(){
+  var btn = document.getElementById("copy-prompt-btn");
+  var pre = document.getElementById("code-prompt");
+  if (!btn || !pre) return;
+  var mark = document.getElementById("prompt-copy-state");
+  var label = btn.textContent;
+
+  function finish(msg, note){
+    btn.textContent = msg;
+    if (mark) mark.textContent = note || "";
+    setTimeout(function(){ btn.textContent = label; if (mark) mark.textContent = ""; }, 2400);
+  }
+
+  function selectPrompt(){
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(pre);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function fallbackCopy(txt){
+    var ok = false;
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){ ok = false; }
+    if (ok) finish("✅ 복사됨!", "");
+    else if (selectPrompt()) finish("✅ 선택됨", "길게 눌러 복사하세요");
+    else finish("프롬프트를 길게 눌러 복사하세요", "");
+  }
+
+  btn.addEventListener("click", function(){
+    var txt = pre.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ finish("✅ 복사됨!", ""); })
+        .catch(function(){ fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
+  });
+})();
 
 /* ── 유입 카운터(화면 비노출 · 익명 히트 1회씩) ──
    개인정보·쿠키 없이 방문 횟수만 익명으로 집계한다. 화면에는 어떤 숫자도 표시하지 않는다. */
