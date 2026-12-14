@@ -150,6 +150,25 @@
 
   .svg-box{margin-top:12px; background:var(--bg); border:1px solid var(--edge); border-radius:12px; padding:12px; text-align:center}
   .svg-box svg{max-width:100%; height:auto}
+
+  /* ── 하단 공식 채널 ── */
+  .site-footer{
+    margin:22px 0 6px; padding-top:16px; border-top:1px solid var(--edge);
+  }
+  .footer-label{
+    font-size:11.5px; font-weight:800; letter-spacing:.04em;
+    color:var(--muted); margin-bottom:9px;
+  }
+  .footer-links{display:flex; flex-wrap:wrap; gap:7px}
+  .footer-pill{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:12.5px; font-weight:700; color:var(--ink);
+    background:var(--card); border:1px solid var(--edge); border-radius:999px;
+    padding:7px 12px; text-decoration:none; box-shadow:var(--shadow);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .footer-pill:active{transform:scale(.98)}
+  @media (hover:hover){ .footer-pill:hover{border-color:var(--accent); color:var(--accent)} }
 </style>
 </head>
 <body>
@@ -377,6 +396,14 @@ Allow: /</pre>
       </div>
     </div>
   </section>
+
+  <footer class="site-footer">
+    <div class="footer-label">신MD 공식 채널</div>
+    <div class="footer-links">
+      <a class="footer-pill" href="https://www.threads.com/@shin_md1" target="_blank" rel="noopener noreferrer">🧵 스레드 @shin_md1</a>
+      <a class="footer-pill" href="https://www.youtube.com/@shin_md1" target="_blank" rel="noopener noreferrer">▶️ 유튜브 @shin_md1</a>
+    </div>
+  </footer>
 </div>
 
 <script>
