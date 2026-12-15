@@ -846,8 +846,10 @@ const GeoGen = (function(){
     if (code >= 0xAC00 && code <= 0xD7A3){
       return w + (((code - 0xAC00) % 28) ? withB : withoutB);
     }
-    if (ch >= "0" && ch <= "9") return w + withB;
-    return w + ("aeiouyw".indexOf(ch.toLowerCase()) >= 0 ? withoutB : withB);
+    var low = ch.toLowerCase();
+    if (ch >= "0" && ch <= "9") return w + ("0178".indexOf(ch) >= 0 ? withB : withoutB);
+    if (low === "g" && w.length > 1 && w.charAt(w.length - 2).toLowerCase() === "n") return w + withB;
+    return w + ("lmn".indexOf(low) >= 0 ? withB : withoutB);
   }
 
   function make(d0){
