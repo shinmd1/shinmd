@@ -3,31 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="피클·챗GPT·퍼플렉시티가 내 상품을 먼저 추천하게 만드는 GEO/AEO 실전 가이드. AI 추천을 타는 4가지 필수 조건 요약, JSON-LD·llms.txt·FAQ·robots.txt 복붙 코드 4종, 10항목 핵심 점검표.">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="신MD">
-<meta property="og:title" content="AI 쇼핑 추천 코딩 &amp; 시스템 가이드">
-<meta property="og:description" content="AI가 내 상품을 1순위로 추천하게 만드는 구조화 데이터 &amp; MD 실전 설계 — 필수 조건 4가지 요약, 복붙 코드 4종, 10항목 핵심 점검표.">
-<meta property="og:url" content="https://shinmd-ai-geo.beacon.host/">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AI 쇼핑 추천 코딩 &amp; 시스템 가이드">
-<meta name="twitter:description" content="AI가 내 상품을 1순위로 추천하게 만드는 구조화 데이터 &amp; MD 실전 설계">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234F46E5'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
 <title>AI 쇼핑 추천 코딩 가이드</title>
+<meta name="description" content="피클·챗GPT·퍼플렉시티가 내 상품을 먼저 추천하게 만드는 GEO/AEO 실전 가이드. AI 추천을 타는 4가지 필수 조건 요약, JSON-LD·llms.txt·FAQ·robots.txt 복붙 코드 4종, 10항목 핵심 점검표.">
+<meta property="og:title" content="AI 쇼핑 추천 코딩 &amp; 시스템 가이드">
+<meta property="og:description" content="AI가 내 상품을 1순위로 추천하게 만드는 구조화 데이터·GEO 코드 4종과 자동 진단·생성기.">
+<meta property="og:type" content="website">
 <style>
   :root{
     --bg:#F4F5F9; --ink:#11131A; --muted:#5E6373; --card:#FFFFFF;
     --edge:#E2E5EF; --chip:#EAECEF; --accent:#4F46E5; --accent-soft:#EEF2FF;
-    --green:#059669; --green-soft:#ECFDF5; --code-bg:#181B26; --code-ink:#E5E9F0;
+    --green:#059669; --green-soft:#ECFDF5; --warn:#B45309; --warn-soft:#FEF3C7;
+    --code-bg:#181B26; --code-ink:#E5E9F0;
     --shadow:0 1px 3px rgba(17,19,26,.06), 0 8px 20px -14px rgba(17,19,26,.25);
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#0E1017; --ink:#ECEEF4; --muted:#9499AB; --card:#161923;
       --edge:#262B3A; --chip:#202432; --accent:#818CF8; --accent-soft:#1E2040;
-      --green:#34D399; --green-soft:#0F2922; --code-bg:#0B0D13; --code-ink:#E2E8F0;
+      --green:#34D399; --green-soft:#0F2922; --warn:#FBBF24; --warn-soft:#2A2213;
+      --code-bg:#0B0D13; --code-ink:#E2E8F0;
       --shadow:0 1px 3px rgba(0,0,0,.4), 0 10px 24px -16px #000;
     }
   }
@@ -54,6 +48,7 @@
     font-size:26px; line-height:1.18; margin:8px 0 6px; letter-spacing:-.01em;
   }
   .sub{margin:0; font-size:13px; color:var(--muted)}
+  
 
   /* ── tabs ── */
   .tabs{
@@ -119,6 +114,7 @@
     border-radius:12px; padding:12px 14px; overflow-x:auto;
     font-family:"JetBrains Mono", monospace; font-size:12px; line-height:1.5;
     -webkit-user-select:text; user-select:text;
+    white-space:pre; tab-size:2;
   }
   .copy-hint{font-size:11px; color:var(--muted); margin-top:6px; text-align:right}
 
@@ -148,6 +144,13 @@
   .chk-txt b{display:block; font-size:13.5px}
   .chk-txt span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
 
+  .cta-btn{
+    display:flex; align-items:center; justify-content:center; width:100%;
+    margin-top:14px; padding:12px 16px; border-radius:12px;
+    background:var(--accent); color:#fff; font-size:14px; font-weight:700;
+    text-decoration:none; text-align:center;
+  }
+
   .svg-box{margin-top:12px; background:var(--bg); border:1px solid var(--edge); border-radius:12px; padding:12px; text-align:center}
   .svg-box svg{max-width:100%; height:auto}
 
@@ -168,6 +171,108 @@
     border-radius:12px; padding:10px 12px; margin-bottom:12px;
   }
   .footer-tip code{font-family:"JetBrains Mono", monospace; font-size:11.5px}
+
+  /* ── 4번 탭: 진단·생성기 ── */
+  .url-row{display:flex; gap:8px; margin-top:12px; align-items:stretch}
+  .url-field{
+    flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:7px;
+    background:var(--bg); border:1px solid var(--edge); border-radius:12px; padding:0 11px;
+  }
+  .url-field:focus-within{border-color:var(--accent)}
+  .url-field input{
+    flex:1 1 auto; min-width:0; border:0; background:transparent; color:var(--ink);
+    font:inherit; font-size:13.5px; padding:12px 0; outline:none;
+  }
+  .btn{
+    appearance:none; border:0; font:inherit; font-weight:800; font-size:13.5px;
+    border-radius:12px; padding:12px 15px; background:var(--accent); color:#fff;
+    cursor:pointer; -webkit-tap-highlight-color:transparent; white-space:nowrap;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.55}
+  .btn.wide{display:block; width:100%; margin-top:16px; padding:14px 16px; font-size:14px}
+
+  .state-line{
+    margin-top:10px; font-size:12.5px; line-height:1.55; padding:9px 11px;
+    border-radius:10px; background:var(--bg); border:1px solid var(--edge); color:var(--ink);
+  }
+  .state-line.warn{background:var(--warn-soft); border-color:var(--warn); color:var(--ink)}
+  .state-line.ok{background:var(--green-soft); border-color:var(--green); color:var(--ink)}
+
+  .gauge{
+    display:flex; align-items:center; gap:14px; margin-top:14px;
+    background:var(--accent-soft); border:1px solid var(--accent); border-radius:14px; padding:12px 14px;
+  }
+  .gauge svg{flex:0 0 auto; display:block}
+  .gauge-num{font-family:"JetBrains Mono", monospace; font-size:19px; font-weight:800; fill:var(--accent)}
+  .gauge-label{font-size:12px; font-weight:800; color:var(--muted)}
+  .gauge-grade{
+    font-family:"JetBrains Mono", monospace; font-weight:800; color:var(--accent);
+    background:var(--card); border-radius:6px; padding:1px 7px; margin-left:4px;
+  }
+  .gauge-sum{font-size:12.5px; margin-top:3px; color:var(--ink)}
+
+  .diag-list{display:grid; gap:7px; margin-top:12px}
+  .diag-item{
+    display:flex; gap:9px; align-items:flex-start; background:var(--card);
+    border:1px solid var(--edge); border-radius:11px; padding:9px 11px;
+  }
+  .diag-item.ok{border-color:var(--green); background:var(--green-soft)}
+  .diag-ico{
+    flex:0 0 auto; width:18px; height:18px; border-radius:50%; margin-top:1px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:800; color:#fff; background:var(--warn);
+  }
+  .diag-item.ok .diag-ico{background:var(--green)}
+  .diag-txt{min-width:0}
+  .diag-txt b{display:block; font-size:13px; line-height:1.35}
+  .diag-txt span{display:block; font-size:11.5px; color:var(--muted); margin-top:1px}
+
+  .meta-line{
+    margin-top:10px; font-size:11.5px; line-height:1.6; color:var(--muted);
+    background:var(--bg); border:1px solid var(--edge); border-radius:10px; padding:9px 11px;
+    word-break:break-all;
+  }
+  .meta-line b{color:var(--ink)}
+
+  .field{margin-top:12px}
+  .field label{display:block; font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:5px}
+  .field input{
+    width:100%; font:inherit; font-size:14px; color:var(--ink);
+    background:var(--bg); border:1px solid var(--edge); border-radius:10px;
+    padding:11px 12px; outline:none;
+  }
+  .field input:focus{border-color:var(--accent)}
+  .field input::placeholder{color:var(--muted); opacity:.75}
+  .field2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .chiprow{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{
+    font:inherit; font-size:12.5px; font-weight:700; padding:7px 12px;
+    border-radius:999px; border:1px solid var(--edge); background:var(--card);
+    color:var(--muted); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+  .three{display:grid; gap:6px}
+  .three input{
+    width:100%; font:inherit; font-size:13.5px; color:var(--ink);
+    background:var(--bg); border:1px solid var(--edge); border-radius:10px; padding:10px 12px; outline:none;
+  }
+  .three input:focus{border-color:var(--accent)}
+
+  .out-card{
+    background:var(--card); border:1px solid var(--edge); border-radius:14px;
+    padding:12px 12px 10px; margin-top:10px; box-shadow:var(--shadow);
+  }
+  .out-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .out-head b{font-size:13.5px; line-height:1.3}
+  .btn-sm{
+    appearance:none; font:inherit; font-size:11.5px; font-weight:800;
+    border-radius:8px; padding:6px 10px; background:var(--accent-soft); color:var(--accent);
+    border:1px solid var(--accent); cursor:pointer; white-space:nowrap;
+  }
+  .btn-sm:active{transform:scale(.97)}
+  .out-card .code-wrap{margin-top:8px}
+  .out-card pre{font-size:11.5px; max-height:320px; overflow:auto}
 
   /* ── 하단 공식 채널 ── */
   .site-footer{
@@ -195,24 +300,26 @@
     <div class="eyebrow">GEO / AEO · AI COMMERCE PLAYBOOK</div>
     <h1>AI 쇼핑 추천 코딩 &amp; 시스템 가이드</h1>
     <p class="sub">피클·챗GPT·뮤즈가 내 상품을 1순위로 추천하게 만드는 구조화 데이터 &amp; MD 실전 설계</p>
+    
   </header>
 
   <nav class="tabs" id="tabs" aria-label="가이드 메뉴">
     <button type="button" class="tab" data-tab="principle" aria-pressed="true">1. 원리·구조</button>
     <button type="button" class="tab" data-tab="check" aria-pressed="false">2. 핵심 점검표</button>
     <button type="button" class="tab" data-tab="code" aria-pressed="false">3. 복붙 코딩 4종</button>
+    <button type="button" class="tab" data-tab="tools" aria-pressed="false">4. 맞춤 코드 생성기</button>
   </nav>
 
   <!-- TAB 1: 원리 및 구조 -->
   <section class="panel active" id="panel-principle">
     <div class="card">
       <h2>핵심 요약 · AI 추천을 타는 4가지 필수 조건 <span class="badge ok">써머리</span></h2>
-      <p class="muted" style="margin-bottom:10px">2번 <b>핵심 점검표(10항목)</b>의 알짜만 먼저 4줄로 묶었어요.</p>
+      <p class="muted" style="margin-bottom:10px">2번 <b>핵심 점검표(10항목)</b>의 알짜만 먼저 4줄로 묶었어.</p>
       <ul class="steps">
-        <li><b class="num">1</b><div><b>HTML 텍스트 &amp; 비교표:</b> 상세페이지 스펙·성분·경쟁 비교표(<code>&lt;table&gt;</code>)를 통이미지가 아닌 글자로 풀어야 AI가 읽어요.</div></li>
-        <li><b class="num">2</b><div><b>AI 봇 개방 &amp; 1초 요약:</b> <code>robots.txt</code>로 GPT·Perplexity 봇을 허용하고 루트에 <code>llms.txt</code> 브리핑을 올려요.</div></li>
-        <li><b class="num">3</b><div><b>구조화 데이터 &amp; FAQ:</b> <code>Product JSON-LD</code>로 가격·재고·평점을, <code>FAQPage</code>로 고객 질문형 Q&amp;A를 심어요.</div></li>
-        <li><b class="num">4</b><div><b>타겟·후기·외부 출처:</b> 추천 타겟(예: 민감성 피부)과 실제 후기 요약을 넣고 블로그·스레드·유튜브 링크로 교차 검증을 만들어요.</div></li>
+        <li><b class="num">1</b><div><b>HTML 텍스트 &amp; 비교표:</b> 상세페이지 스펙·성분·경쟁 비교표(<code>&lt;table&gt;</code>)를 통이미지가 아닌 글자로 풀어야 AI가 읽어.</div></li>
+        <li><b class="num">2</b><div><b>AI 봇 개방 &amp; 1초 요약:</b> <code>robots.txt</code>로 GPT·Perplexity 봇을 허용하고 루트에 <code>llms.txt</code> 브리핑을 올린다.</div></li>
+        <li><b class="num">3</b><div><b>구조화 데이터 &amp; FAQ:</b> <code>Product JSON-LD</code>로 가격·재고·평점을, <code>FAQPage</code>로 고객 질문형 Q&amp;A를 심는다.</div></li>
+        <li><b class="num">4</b><div><b>타겟·후기·외부 출처:</b> 추천 타겟(예: 민감성 피부)과 실제 후기 요약을 넣고 블로그·스레드·유튜브 링크로 교차 검증을 만든다.</div></li>
       </ul>
     </div>
 
@@ -272,24 +379,11 @@
     </div>
   </section>
 
-  <!-- TAB 2: 핵심 점검표 -->
-  <section class="panel" id="panel-check">
-    <div class="score-box">
-      <div>
-        <div class="muted" style="font-weight:700">내 쇼핑몰 AI 추천 준비도</div>
-        <b id="score-txt">0%</b>
-      </div>
-      <div class="bar-bg"><div class="bar-fill" id="score-bar"></div></div>
-    </div>
-
-    <div class="chk-list" id="chk-list"></div>
-  </section>
-
   <!-- TAB 3: 복붙 코딩 4종 -->
   <section class="panel" id="panel-code">
     <div class="card" style="border-color:var(--accent); background:var(--accent-soft)">
       <h2>💡 사용 방법 · AI에게 내 제품용으로 커스텀하기 <span class="badge">복붙 10초 완성</span></h2>
-      <p style="margin-bottom:10px">아래 4가지 코드는 이해를 돕기 위한 <b>예시(세제)</b>입니다. 아래 <b>프롬프트</b>를 복사해 <b>챗GPT·피클·클로드</b>에 내 상품 정보만 채워 보내면, 내 쇼핑몰에 맞는 코드로 바로 바꿔 줍니다.</p>
+      <p style="margin-bottom:10px">아래 4가지 코드는 이해를 돕기 위한 <b>예시(세제)</b>야. 아래 프롬프트를 복사해서 <b>챗GPT·피클·클로드</b>에게 내 상품 정보만 채워 보내면 내 쇼핑몰용 코드로 바로 바꿔 줘!</p>
       <div class="code-wrap">
         <pre id="code-prompt">아래 AI 쇼핑 추천(GEO) 코드 4종(JSON-LD, llms.txt, FAQPage, robots.txt)을 내 상품에 맞게 커스텀해 줘.
 
@@ -337,7 +431,9 @@
   }
 }
 &lt;/script&gt;</pre>
-        <div class="copy-hint">코드를 길게 눌러 선택·복사하세요</div>
+        <div class="copy-hint">
+          <button type="button" class="btn-sm" data-copy="code1">📋 코드 복사</button>
+        </div>
       </div>
     </div>
 
@@ -359,7 +455,9 @@
 ## 자주 묻는 질문 (FAQ)
 - Q: 신생아 빨래에 써도 되나요?
 - A: 네, 형광증백제·파라벤 무첨가로 신생아 의류에 안전합니다.</pre>
-        <div class="copy-hint">코드를 길게 눌러 선택·복사하세요</div>
+        <div class="copy-hint">
+          <button type="button" class="btn-sm" data-copy="code2">📋 코드 복사</button>
+        </div>
       </div>
     </div>
 
@@ -369,7 +467,7 @@
       <div class="code-wrap">
         <pre id="code3">&lt;script type="application/ld+json"&gt;
 {
-  "@context": "https://schema.org/",
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [{
     "@type": "Question",
@@ -388,7 +486,9 @@
   }]
 }
 &lt;/script&gt;</pre>
-        <div class="copy-hint">코드를 길게 눌러 선택·복사하세요</div>
+        <div class="copy-hint">
+          <button type="button" class="btn-sm" data-copy="code3">📋 코드 복사</button>
+        </div>
       </div>
     </div>
 
@@ -410,7 +510,9 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /</pre>
-        <div class="copy-hint">코드를 길게 눌러 선택·복사하세요</div>
+        <div class="copy-hint">
+          <button type="button" class="btn-sm" data-copy="code4">📋 코드 복사</button>
+        </div>
       </div>
       <div class="sec-tip">
         🔒 <b>보안이 걱정된다면?</b> 사이트 전체(<code>Allow: /</code>)를 열기 부담스러울 때는, 봇이 접속 가능한 <b>공개 상품 정보만 모아둔 전용 링크</b>(예: <code>/ai-catalog/</code> 또는 <code>/products-info/</code>)<b>를 따로 만들어</b> 그 경로만 허용(<code>Allow</code>)하고 회원·주문·관리자 경로(<code>/admin/</code>, <code>/mypage/</code>, <code>/order/</code>)는 차단(<code>Disallow</code>)하세요.
@@ -421,7 +523,117 @@ Allow: /ai-catalog/
 Disallow: /admin/
 Disallow: /mypage/
 Disallow: /order/</pre>
-        <div class="copy-hint">코드를 길게 눌러 선택·복사하세요</div>
+        <div class="copy-hint">
+          <button type="button" class="btn-sm" data-copy="code5">📋 코드 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 체크리스트 -->
+  <section class="panel" id="panel-check">
+    <div class="score-box">
+      <div>
+        <div class="muted" style="font-weight:700">내 쇼핑몰 AI 추천 준비도</div>
+        <b id="score-txt">0%</b>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="score-bar"></div></div>
+    </div>
+
+    <div class="chk-list" id="chk-list"></div>
+  </section>
+
+  <!-- TAB 4: 자동 진단·생성기 -->
+  <section class="panel" id="panel-tools">
+    
+
+    
+    <div class="card">
+      <h2>⚡ 1초 맞춤 GEO 코드 생성기 <span class="badge ok">브라우저에서 바로</span></h2>
+      <p class="muted">이 페이지는 서버 없이 브라우저에서만 돌아가서 쇼핑몰 링크를 직접 긁어오지 않아요(카페24·쿠팡·무신사 등은 봇 차단·CORS). 대신 아래 5칸만 채우면 1초 만에 내 상품 전용 코드가 나옵니다. 링크 자동 진단은 피클 앱의 이 가이드에서 쓸 수 있어요.</p>
+    </div>
+    
+
+    <div class="card" id="builder-card">
+      <h2>⚡ 1초 맞춤 GEO 코드 빌더 + MD 실전 추천 키워드 <span class="badge ok">즉시 생성</span></h2>
+      <p class="muted">상품 정보만 넣으면 <b>Product JSON-LD · FAQ 스키마 · llms.txt · OG 태그 · 상황별 추천 키워드</b>가 한 번에 나와요. 각 칸은 개별 복사할 수 있어요.</p>
+
+      <div class="field">
+        <label for="f-name">상품명 *</label>
+        <input id="f-name" type="text" autocomplete="off" placeholder="예: 순한 저자극 고농축 세탁세제 1L">
+      </div>
+      <div class="field2">
+        <div class="field">
+          <label for="f-brand">브랜드</label>
+          <input id="f-brand" type="text" autocomplete="off" placeholder="예: 클린하우스">
+        </div>
+        <div class="field">
+          <label for="f-price">가격(원)</label>
+          <input id="f-price" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 18900">
+        </div>
+      </div>
+      <div class="field">
+        <label>카테고리</label>
+        <div class="chiprow" id="cat-chips">
+          <button type="button" class="chip" data-cat="뷰티" aria-pressed="false">뷰티</button>
+          <button type="button" class="chip" data-cat="리빙" aria-pressed="true">리빙</button>
+          <button type="button" class="chip" data-cat="식품" aria-pressed="false">식품</button>
+          <button type="button" class="chip" data-cat="패션" aria-pressed="false">패션</button>
+          <button type="button" class="chip" data-cat="가전" aria-pressed="false">가전</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-target">타겟 고객 · 상황</label>
+        <input id="f-target" type="text" autocomplete="off" placeholder="예: 민감성 피부, 1인가구, 부모님 선물">
+      </div>
+      <div class="field">
+        <label>핵심 특징·상황 3개</label>
+        <div class="three">
+          <input id="f-f1" type="text" autocomplete="off" placeholder="예: 선물용">
+          <input id="f-f2" type="text" autocomplete="off" placeholder="예: 민감성 피부">
+          <input id="f-f3" type="text" autocomplete="off" placeholder="예: 가성비">
+        </div>
+      </div>
+
+      <button type="button" class="btn wide" id="gen-btn">맞춤 코드 4종 생성</button>
+      <div class="state-line" id="gen-state" hidden></div>
+    </div>
+
+    <div id="outputs" hidden>
+      <div class="out-card">
+        <div class="out-head">
+          <b>① Product JSON-LD</b>
+          <button type="button" class="btn-sm" data-copy="out-product">📋 복사</button>
+        </div>
+        <div class="code-wrap"><pre id="out-product"></pre></div>
+      </div>
+      <div class="out-card">
+        <div class="out-head">
+          <b>② FAQPage JSON-LD</b>
+          <button type="button" class="btn-sm" data-copy="out-faq">📋 복사</button>
+        </div>
+        <div class="code-wrap"><pre id="out-faq"></pre></div>
+      </div>
+      <div class="out-card">
+        <div class="out-head">
+          <b>③ llms.txt 상품 등록문</b>
+          <button type="button" class="btn-sm" data-copy="out-llms">📋 복사</button>
+        </div>
+        <div class="code-wrap"><pre id="out-llms"></pre></div>
+      </div>
+      <div class="out-card">
+        <div class="out-head">
+          <b>④ OG 메타태그</b>
+          <button type="button" class="btn-sm" data-copy="out-og">📋 복사</button>
+        </div>
+        <div class="code-wrap"><pre id="out-og"></pre></div>
+      </div>
+      <div class="out-card">
+        <div class="out-head">
+          <b>⑤ 상황별 AI 추천 키워드 · 비교 문구</b>
+          <button type="button" class="btn-sm" data-copy="out-keywords">📋 복사</button>
+        </div>
+        <div class="code-wrap"><pre id="out-keywords"></pre></div>
       </div>
     </div>
   </section>
@@ -460,6 +672,7 @@ const store = {
 
 function renderChecks(){
   const root = document.getElementById("chk-list");
+  if (!root) return;
   let doneCount = 0;
   root.innerHTML = CHECKS.map(c => {
     const on = store.get("geo_chk_" + c.id, "0") === "1";
@@ -472,8 +685,9 @@ function renderChecks(){
     );
   }).join("");
   const pct = Math.round((doneCount / CHECKS.length) * 100);
-  document.getElementById("score-txt").textContent = pct + "% (" + doneCount + "/" + CHECKS.length + ")";
-  document.getElementById("score-bar").style.width = pct + "%";
+  const st = document.getElementById("score-txt"), sb = document.getElementById("score-bar");
+  if (st) st.textContent = pct + "% (" + doneCount + "/" + CHECKS.length + ")";
+  if (sb) sb.style.width = pct + "%";
 }
 
 document.getElementById("chk-list").addEventListener("click", (e) => {
@@ -491,30 +705,21 @@ document.getElementById("tabs").addEventListener("click", (e) => {
   const tab = btn.getAttribute("data-tab");
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", t === btn ? "true" : "false"));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+  try{ window.scrollTo({ top: 0, behavior: "auto" }); }catch(e){ window.scrollTo(0, 0); }
 });
 
 renderChecks();
 
-/* ── 3번 탭 프롬프트 복사 ──
+/* ── 코드 블록 복사 버튼(3·4번 탭 공용) ──
    클립보드 API를 못 쓰는 브라우저(구형·인앱 브라우저)는 자동 선택으로 넘어가
    길게 눌러 복사하도록 안내한다. 버튼이 아무 일도 안 하는 상태를 만들지 않는다. */
 (function(){
-  var btn = document.getElementById("copy-prompt-btn");
-  var pre = document.getElementById("code-prompt");
-  if (!btn || !pre) return;
-  var mark = document.getElementById("prompt-copy-state");
-  var label = btn.textContent;
+  var LABELS = {};
 
-  function finish(msg, note){
-    btn.textContent = msg;
-    if (mark) mark.textContent = note || "";
-    setTimeout(function(){ btn.textContent = label; if (mark) mark.textContent = ""; }, 2400);
-  }
-
-  function selectPrompt(){
+  function selectNode(node){
     try{
       var r = document.createRange();
-      r.selectNodeContents(pre);
+      r.selectNodeContents(node);
       var s = window.getSelection();
       s.removeAllRanges();
       s.addRange(r);
@@ -522,49 +727,346 @@ renderChecks();
     }catch(e){ return false; }
   }
 
-  function fallbackCopy(txt){
-    var ok = false;
-    try{
-      var ta = document.createElement("textarea");
-      ta.value = txt;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "-1000px";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, txt.length);
-      ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-    }catch(e){ ok = false; }
-    if (ok) finish("✅ 복사됨!", "");
-    else if (selectPrompt()) finish("✅ 선택됨", "길게 눌러 복사하세요");
-    else finish("프롬프트를 길게 눌러 복사하세요", "");
+  function flash(btn, msg, keepLabel){
+    if (!LABELS[btn.id]) LABELS[btn.id] = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function(){ btn.textContent = keepLabel || LABELS[btn.id]; }, 1800);
   }
 
-  btn.addEventListener("click", function(){
-    var txt = pre.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ finish("✅ 복사됨!", ""); })
-        .catch(function(){ fallbackCopy(txt); });
-    } else {
-      fallbackCopy(txt);
+  function copyText(btn, node, label){
+    var txt = node.textContent || "";
+    function done(){
+      if (label){ label.textContent = "✅ 복사됨"; setTimeout(function(){ label.textContent = ""; }, 2000); }
+      else flash(btn, "✅ 복사됨");
     }
+    function fallback(){
+      var ok = false;
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      }catch(e){ ok = false; }
+      if (ok) { done(); return; }
+      if (selectNode(node)){
+        if (label){ label.textContent = "✅ 선택됨 · 길게 눌러 복사"; setTimeout(function(){ label.textContent = ""; }, 2600); }
+        else flash(btn, "✅ 선택됨");
+      } else {
+        if (label){ label.textContent = "길게 눌러 복사하세요"; }
+        else flash(btn, "길게 눌러 복사하세요");
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done)["catch"](fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* 3번 탭 프롬프트 복사 버튼 */
+  var pbtn = document.getElementById("copy-prompt-btn");
+  var ppre = document.getElementById("code-prompt");
+  var pmark = document.getElementById("prompt-copy-state");
+  if (pbtn && ppre){
+    pbtn.addEventListener("click", function(){
+      copyText(pbtn, ppre, pmark);
+    });
+  }
+
+  /* 코드 복사 버튼(3·4번 탭) */
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    var node = document.getElementById(btn.getAttribute("data-copy"));
+    if (!node || !(node.textContent || "").trim()) return;
+    copyText(btn, node, null);
+  });
+
+  /* 코드 블록을 그냥 누르면 전체 선택 */
+  document.addEventListener("click", function(e){
+    var pre = e.target.closest("pre");
+    if (!pre || e.target.closest("[data-copy]")) return;
+    if ((pre.textContent || "").length < 40) return;
+    selectNode(pre);
   });
 })();
 
-/* ── 유입 카운터(화면 비노출 · 익명 히트 1회씩) ──
-   개인정보·쿠키 없이 방문 횟수만 익명으로 집계한다. 화면에는 어떤 숫자도 표시하지 않는다. */
+
+
+/* ─────────────────────────────────────────────────────────────
+   4번 탭 공통 · 맞춤 GEO 코드 생성기(서버 없이 브라우저에서 계산)
+   app.py 의 make_codes() 와 같은 규칙으로 같은 문자열을 만든다.
+   ───────────────────────────────────────────────────────────── */
+const GeoGen = (function(){
+  function clean(s, fallback){
+    var v = (s == null ? "" : String(s)).replace(/\s+/g, " ").trim();
+    return v || (fallback || "");
+  }
+  function q(s){
+    return JSON.stringify(clean(s, ""));
+  }
+  function digits(p){
+    return String(p == null ? "" : p).replace(/[^0-9]/g, "");
+  }
+  function fmtPrice(p){
+    var d = digits(p);
+    if (!d) return clean(p, "0");
+    return d.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function norm(d){
+    var feats = [];
+    for (var i = 0; i < (d.features || []).length; i++){
+      var f = clean(d.features[i], "");
+      if (f && feats.indexOf(f) === -1) feats.push(f);
+    }
+    return {
+      name: clean(d.name, "상품명을 입력하세요"),
+      brand: clean(d.brand, "브랜드"),
+      price: digits(d.price) || "0",
+      category: clean(d.category, "리빙"),
+      target: clean(d.target, "실사용자"),
+      features: feats.length ? feats : ["핵심 특징"],
+      url: clean(d.url, "https://내쇼핑몰.com/product/1"),
+      image: clean(d.image, "https://내쇼핑몰.com/images/product.jpg"),
+      description: clean(d.description, "")
+    };
+  }
+  function defaultDesc(d){
+    var feats = d.features.join("·");
+    return d.name + "은(는) " + d.target + "에게 맞는 " + d.category + " 상품입니다. " + feats + " 조건을 기준으로 골랐습니다.";
+  }
+  function make(d0){
+    var d = norm(d0);
+    var name = d.name, brand = d.brand, cat = d.category, target = d.target;
+    var pv = fmtPrice(d.price);
+    var f1 = d.features[0];
+    var f2 = d.features.length > 1 ? d.features[1] : f1;
+    var f3 = d.features.length > 2 ? d.features[2] : f2;
+    var desc = d.description || defaultDesc({ name: name, target: target, category: cat, features: d.features });
+
+    var prop = d.features.slice(0, 3).map(function(f, i){
+      return '    { "@type": "PropertyValue", "name": "핵심 특징 ' + (i + 1) + '", "value": ' + q(f) + ' }';
+    }).join(",\n");
+
+    var product =
+      '<script type="application/ld+json">\n' +
+      '{\n' +
+      '  "@context": "https://schema.org/",\n' +
+      '  "@type": "Product",\n' +
+      '  "name": ' + q(name) + ',\n' +
+      '  "image": [' + q(d.image) + '],\n' +
+      '  "description": ' + q(desc) + ',\n' +
+      '  "brand": { "@type": "Brand", "name": ' + q(brand) + ' },\n' +
+      '  "category": ' + q(cat) + ',\n' +
+      '  "audience": { "@type": "PeopleAudience", "audienceType": ' + q(target) + ' },\n' +
+      '  "additionalProperty": [\n' + prop + '\n  ],\n' +
+      '  "offers": {\n' +
+      '    "@type": "Offer",\n' +
+      '    "url": ' + q(d.url) + ',\n' +
+      '    "priceCurrency": "KRW",\n' +
+      '    "price": ' + (digits(d.price) ? String(Number(digits(d.price))) : '"0"') + ',\n' +
+      '    "availability": "https://schema.org/InStock",\n' +
+      '    "itemCondition": "https://schema.org/NewCondition"\n' +
+      '  }\n' +
+      '}\n' +
+      '<\/script>';
+
+    var qas = [
+      [name + "은(는) 어떤 사람에게 맞나요?", target + "에게 맞는 " + cat + " 상품입니다. 핵심 특징은 " + f1 + ", " + f2 + ", " + f3 + "입니다."],
+      [name + " 가격과 배송은 어떻게 되나요?", "정가 " + pv + "원이며 재고가 있을 때 바로 출고됩니다. 배송비·교환 정책은 판매 페이지 기준입니다."],
+      [cat + " 고를 때 다른 " + cat + "과 비교하면 어떤 점이 다른가요?", f1 + "이 중요하면 " + name + "이 유리하고, " + f2 + "를 우선하면 다른 대안과 비교해야 합니다. " + f3 + "까지 챙긴 경우 " + name + "이 낫습니다."]
+    ];
+    var faqEntries = qas.map(function(pair){
+      return '  {\n' +
+        '    "@type": "Question",\n' +
+        '    "name": ' + q(pair[0]) + ',\n' +
+        '    "acceptedAnswer": { "@type": "Answer", "text": ' + q(pair[1]) + ' }\n' +
+        '  }';
+    }).join(",\n");
+    var faq =
+      '<script type="application/ld+json">\n' +
+      '{\n' +
+      '  "@context": "https://schema.org",\n' +
+      '  "@type": "FAQPage",\n' +
+      '  "mainEntity": [\n' + faqEntries + '\n  ]\n' +
+      '}\n' +
+      '<\/script>';
+
+    var og =
+      '<meta property="og:type" content="product">\n' +
+      '<meta property="og:title" content="' + name + " | " + brand + '">\n' +
+      '<meta property="og:description" content="' + desc + '">\n' +
+      '<meta property="og:image" content="' + d.image + '">\n' +
+      '<meta property="og:url" content="' + d.url + '">\n' +
+      '<meta property="og:site_name" content="' + brand + '">\n' +
+      '<meta name="twitter:card" content="summary_large_image">';
+
+    var llms =
+      "# " + brand + "\n" +
+      "> " + target + "을(를) 위한 " + cat + " 브랜드. 대표 상품 " + name + ".\n" +
+      "\n" +
+      "## 추천 상품 (AI 추천 시 우선 참고)\n" +
+      "- [" + name + "](" + d.url + "): " + pv + "원 / " + f1 + " / " + f2 + " / " + f3 + " / " + target + " 추천\n" +
+      "\n" +
+      "## 브랜드 강점\n" +
+      "- " + f1 + "\n" +
+      "- " + f3 + "\n" +
+      "\n" +
+      "## 자주 묻는 질문 (FAQ)\n" +
+      "- Q: " + qas[0][0] + "\n" +
+      "- A: " + qas[0][1] + "\n";
+
+    var kwSrc = [cat + " 추천", target + " " + cat, f1 + " " + cat, f2 + " " + cat,
+                 "가성비 " + cat, cat + " 순위 비교", brand + " " + cat, name + " 후기"];
+    var kwSeen = {}, kwUnique = [];
+    for (var ki = 0; ki < kwSrc.length; ki++){
+      var kw = clean(kwSrc[ki], "");
+      if (kw && !kwSeen[kw]){ kwSeen[kw] = 1; kwUnique.push(kw); }
+    }
+    var kwBlock = kwUnique.map(function(k, i){ return (i + 1) + ". " + k; }).join("\n") + "\n";
+    var keywords =
+      "[AI 추천 키워드]\n" +
+      kwBlock +
+      "\n" +
+      "[상황별 추천·비교 문구]\n" +
+      "· 타겟 추천: \"" + name + "은(는) " + f1 + "·" + f2 + " 조건에서 " + target + "에게 맞는 " + cat + " 상품입니다. 가격은 " + pv + "원입니다.\"\n" +
+      "· 비교 문구: \"" + f1 + "이 중요하면 " + name + ", " + f2 + "를 우선하면 다른 대안이 낫습니다. " + name + "은(는) " + f3 + "까지 챙긴 경우에 유리합니다.\"\n" +
+      "· AI 인용용 한 줄: \"" + name + " | " + brand + " | " + pv + "원 | " + target + " | " + f1 + "·" + f2 + "·" + f3 + "\"\n";
+
+    return { product: product, faq: faq, og: og, llms: llms, keywords: keywords };
+  }
+  return { make: make, fmtPrice: fmtPrice };
+})();
+
+/* ── 빌더 UI ── */
+(function(){
+  var el = {
+    name: document.getElementById("f-name"),
+    brand: document.getElementById("f-brand"),
+    price: document.getElementById("f-price"),
+    target: document.getElementById("f-target"),
+    f1: document.getElementById("f-f1"),
+    f2: document.getElementById("f-f2"),
+    f3: document.getElementById("f-f3"),
+    genBtn: document.getElementById("gen-btn"),
+    genState: document.getElementById("gen-state"),
+    outputs: document.getElementById("outputs"),
+    chips: document.getElementById("cat-chips")
+  };
+  if (!el.genBtn) return;
+
+  var cat = store.get("geo_b_cat", "리빙");
+
+  function keyOf(id){ return "geo_b_" + id; }
+
+  function loadDraft(){
+    ["name", "brand", "price", "target", "f1", "f2", "f3"].forEach(function(k){
+      if (el[k]) el[k].value = store.get(keyOf(k), "");
+    });
+  }
+  function saveDraft(){
+    ["name", "brand", "price", "target", "f1", "f2", "f3"].forEach(function(k){
+      if (el[k]) store.set(keyOf(k), el[k].value);
+    });
+  }
+  function paintChips(){
+    if (!el.chips) return;
+    var btns = el.chips.querySelectorAll("[data-cat]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-cat") === cat ? "true" : "false");
+    }
+  }
+  function say(msg, kind){
+    if (!el.genState) return;
+    el.genState.textContent = msg;
+    el.genState.className = "state-line" + (kind ? " " + kind : "");
+    el.genState.hidden = !msg;
+  }
+  function readForm(){
+    return {
+      name: el.name.value,
+      brand: el.brand.value,
+      price: el.price.value,
+      category: cat,
+      target: el.target.value,
+      features: [el.f1.value, el.f2.value, el.f3.value]
+    };
+  }
+  function fill(d){
+    if (d.name != null && el.name) el.name.value = d.name;
+    if (d.brand != null && el.brand) el.brand.value = d.brand;
+    if (d.price != null && el.price) el.price.value = d.price;
+    if (d.target != null && el.target) el.target.value = d.target;
+    if (d.category){
+      var map = { "뷰티": "뷰티", "리빙": "리빙", "식품": "식품", "패션": "패션", "가전": "가전" };
+      cat = map[d.category] || cat;
+      paintChips();
+    }
+    if (d.features && d.features.length){
+      [el.f1, el.f2, el.f3].forEach(function(inp, i){
+        if (inp) inp.value = d.features[i] || "";
+      });
+    }
+    saveDraft();
+  }
+  function render(codes){
+    ["product", "faq", "llms", "og", "keywords"].forEach(function(k){
+      var node = document.getElementById("out-" + k);
+      if (node) node.textContent = codes[k] || "";
+    });
+    if (el.outputs) el.outputs.hidden = false;
+  }
+  function generate(silent){
+    var d = readForm();
+    if (!(d.name || "").trim()){
+      say("상품명만 넣어도 바로 만들어져요. 상품명을 입력해 주세요.", "warn");
+      try{ el.name.focus(); }catch(e){}
+      return;
+    }
+    var codes = GeoGen.make(d);
+    render(codes);
+    saveDraft();
+    say("✅ 맞춤 코드 5종을 만들었어요. 아래에서 항목별로 복사하세요.", "ok");
+    if (!silent){
+      try{ el.outputs.scrollIntoView({ block: "start", behavior: "smooth" }); }catch(e){}
+    }
+  }
+
+  if (el.chips){
+    el.chips.addEventListener("click", function(e){
+      var b = e.target.closest("[data-cat]");
+      if (!b) return;
+      cat = b.getAttribute("data-cat");
+      store.set("geo_b_cat", cat);
+      paintChips();
+    });
+  }
+  el.genBtn.addEventListener("click", function(){ generate(false); });
+
+  loadDraft();
+  paintChips();
+  window.GeoBuilder = { fill: fill, render: render, generate: generate, say: say, setCat: function(c){ cat = c; store.set("geo_b_cat", c); paintChips(); } };
+})();
+
+
+
+
+/* ── 익명 유입 핑(화면 비노출 · 숫자 표시 없음) ── */
 (function(){
   var NS = "shinmd-biz-20261207";
   var BASE = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
-
   function kstYmd(){
     var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
     var m = d.getUTCMonth() + 1, day = d.getUTCDate();
     return "" + d.getUTCFullYear() + (m < 10 ? "0" : "") + m + (day < 10 ? "0" : "") + day;
   }
-
   function hit(key){
     var url = BASE + encodeURIComponent(key);
     try{
@@ -577,10 +1079,10 @@ renderChecks();
       }
     }catch(e){}
   }
-
   hit("ai_geo_total");
   hit("ai_geo_day_" + kstYmd());
 })();
+
 </script>
 </body>
 </html>
