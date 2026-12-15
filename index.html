@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 쇼핑 추천 코딩 가이드</title>
-<meta name="description" content="피클·챗GPT·퍼플렉시티가 내 상품을 먼저 추천하게 만드는 GEO/AEO 실전 가이드. AI 추천을 타는 4가지 필수 조건 요약, JSON-LD·llms.txt·FAQ·robots.txt 복붙 코드 4종, 10항목 핵심 점검표.">
+<meta name="description" content="피클·챗GPT·퍼플렉시티가 내 상품을 먼저 추천하게 만드는 GEO/AEO 실전 가이드. AI 추천을 타는 4가지 필수 조건 요약, JSON-LD·llms.txt·FAQ·robots.txt 복붙 코드 4종, 10항목 핵심 점검표, 셀러용 AI 노출 진단 6가지와 테스트 질문 생성기.">
 <meta property="og:title" content="AI 쇼핑 추천 코딩 &amp; 시스템 가이드">
 <meta property="og:description" content="AI가 내 상품을 1순위로 추천하게 만드는 구조화 데이터·GEO 코드 4종과 자동 진단·생성기.">
 <meta property="og:type" content="website">
@@ -292,6 +292,59 @@
   }
   .footer-pill:active{transform:scale(.98)}
   @media (hover:hover){ .footer-pill:hover{border-color:var(--accent); color:var(--accent)} }
+
+  /* ── 5번 탭: 셀러용 GEO 진단·소개 ── */
+  .s5-hero{background:linear-gradient(165deg, var(--accent-soft) 0%, var(--card) 62%); border-color:var(--accent)}
+  .s5-eyebrow{
+    font-family:"JetBrains Mono", monospace; font-size:10.5px; font-weight:700;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:7px;
+  }
+  .s5-title{
+    font-family:"Do Hyeon", "Pretendard", sans-serif; font-weight:400;
+    font-size:22px; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em;
+  }
+  .s5-grid{display:grid; grid-template-columns:1fr; gap:8px; margin-top:13px}
+  @media (min-width:540px){ .s5-grid{grid-template-columns:1fr 1fr} }
+  .s5-point{background:var(--card); border:1px solid var(--edge); border-radius:13px; padding:11px 12px}
+  .s5-point b{display:flex; align-items:center; gap:7px; font-size:13px; line-height:1.35}
+  .s5-point b i{
+    flex:0 0 auto; width:19px; height:19px; border-radius:6px; font-style:normal;
+    background:var(--accent); color:#fff; font-family:"JetBrains Mono", monospace;
+    font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;
+  }
+  .s5-point span{display:block; font-size:12px; color:var(--muted); line-height:1.5; margin-top:5px}
+  .s5-note{
+    margin-top:12px; font-size:12px; line-height:1.6; color:var(--muted);
+    border-left:3px solid var(--accent); padding-left:10px;
+  }
+  .q5-card{
+    background:var(--card); border:1px solid var(--edge); border-radius:13px;
+    padding:12px; margin-top:9px; box-shadow:var(--shadow);
+  }
+  .q5-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .q5-head b{font-size:12.5px; line-height:1.3}
+  .q5-head b em{font-style:normal; color:var(--accent); font-family:"JetBrains Mono", monospace; font-size:11px; margin-right:5px}
+  .q5-text{
+    margin-top:8px; font-size:13px; line-height:1.6; color:var(--ink);
+    background:var(--bg); border:1px solid var(--edge); border-radius:10px; padding:10px 11px;
+    -webkit-user-select:text; user-select:text; word-break:keep-all;
+  }
+  .q5-why{margin-top:6px; font-size:11.5px; color:var(--muted); line-height:1.5}
+  details.s5-q{
+    border:1px solid var(--edge); border-radius:12px; background:var(--bg);
+    padding:11px 12px; margin-top:8px;
+  }
+  details.s5-q summary{
+    cursor:pointer; font-size:13.5px; font-weight:800; line-height:1.45;
+    list-style:none; display:flex; gap:8px; align-items:flex-start;
+  }
+  details.s5-q summary::-webkit-details-marker{display:none}
+  details.s5-q summary::before{
+    content:"Q"; flex:0 0 auto; font-family:"JetBrains Mono", monospace;
+    color:var(--accent); font-weight:800; font-size:12px; line-height:1.7;
+  }
+  details.s5-q[open]{border-color:var(--accent); background:var(--card)}
+  details.s5-q p{margin-top:8px; font-size:13px; line-height:1.65; color:var(--ink)}
 </style>
 </head>
 <body>
@@ -308,6 +361,7 @@
     <button type="button" class="tab" data-tab="check" aria-pressed="false">2. 핵심 점검표</button>
     <button type="button" class="tab" data-tab="code" aria-pressed="false">3. 복붙 코딩 4종</button>
     <button type="button" class="tab" data-tab="tools" aria-pressed="false">4. 맞춤 코드 생성기</button>
+    <button type="button" class="tab" data-tab="intro" aria-pressed="false">5. 셀러용 GEO 진단·소개</button>
   </nav>
 
   <!-- TAB 1: 원리 및 구조 -->
@@ -635,6 +689,140 @@ Disallow: /order/</pre>
         </div>
         <div class="code-wrap"><pre id="out-keywords"></pre></div>
       </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 셀러용 GEO 진단·소개 -->
+  <section class="panel" id="panel-intro">
+    <div class="card s5-hero">
+      <div class="s5-eyebrow">ONLINE SELLER · AI 검색 노출 진단</div>
+      <h2 class="s5-title">대표님, AI 쇼핑 추천에 우리 상품 안 나와서 답답하시죠?</h2>
+      <p>고객이 이제 챗GPT·퍼플렉시티·제미나이에 <b>"선물용 브랜드 텀블러 추천해 줘"</b>라고 묻습니다. AI 답변에 우리 브랜드 이름이 없으면, 스펙이 더 좋아도 후보에 오르지 못해요. 아래 <b>6가지</b>는 무료 진단에서 실제로 확인하는 항목입니다.</p>
+      <div class="s5-grid">
+        <div class="s5-point">
+          <b><i>1</i>AI 답변에 우리 브랜드가 나오는 비율</b>
+          <span>같은 질문을 여러 번·여러 AI에 던져 <b>답변에 브랜드 이름이 등장한 비율</b>을 잽니다. 좋고 나쁨을 따지기 전에, 지금 이름이 있는지부터 숫자로 확인합니다.</span>
+        </div>
+        <div class="s5-point">
+          <b><i>2</i>상황·카테고리별 추천 순위</b>
+          <span>같은 상품이라도 '선물용'에서는 상위권, '가성비'에서는 몇 페이지 뒤입니다. <b>어떤 질문에서 몇 번째로 나오는지</b> 나열하면 어디부터 손델지가 정해집니다.</span>
+        </div>
+        <div class="s5-point">
+          <b><i>3</i>소비자가 AI에 실제로 던지는 질문</b>
+          <span>내 카테고리와 타겟에 맞는 질문을 뽑아 매번 같은 조건으로 물어봅니다. 질문 하나하나에 <b>우리 상품이 나오는지</b>가 기록으로 남습니다.</span>
+        </div>
+        <div class="s5-point">
+          <b><i>4</i>AI가 답을 만들 때 참고한 출처</b>
+          <span>자사몰·네이버 블로그·스레드·커뮤니티·유튜브 중 <b>실제로 인용된 곳</b>을 봅니다. 어느 채널에 우리 이야기를 놓아야 하는지가 여기서 나와요.</span>
+        </div>
+        <div class="s5-point">
+          <b><i>5</i>AI 봇이 읽을 수 있는 상태인지(robots.txt)</b>
+          <span>GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot이 막혀 있으면, 글을 아무리 잘 써도 답변에 쓰이지 않습니다. <b>허용 상태를 맨 먼저 확인</b>합니다.</span>
+        </div>
+        <div class="s5-point">
+          <b><i>6</i>봇 수집·인용 상태 확인 포인트</b>
+          <span>개선한 뒤에 <b>봇이 실제로 와서 읽어 갔는지</b>, 답변에 인용됐는지를 같은 질문으로 다시 봅니다. 효과를 기분이 아니라 숫자로 확인하는 단계예요.</span>
+        </div>
+      </div>
+      <div class="s5-note">순서가 중요합니다. 먼저 숫자로 진단하고, 어느 질문·어느 채널부터 고칠지 정한 다음에 콘텐츠를 만들면 됩니다. 상세페이지를 처음부터 다시 만드는 일은 마지막에 해도 늦지 않아요.</div>
+    </div>
+
+    <div class="card">
+      <h2>🧪 AI 검색 테스트 질문 생성기 <span class="badge ok">바로 복사</span></h2>
+      <p class="muted">상품명·카테고리·핵심 타겟을 넣으면 챗GPT·퍼플렉시티·제미나이에 그대로 붙여넣을 <b>실전 질문 5개</b>가 나와요. 3곳 중 2곳 이상에 같은 질문을 던져야 AI별 편차를 걸러낼 수 있습니다.</p>
+      <div class="field">
+        <label for="s5-name">상품명 *</label>
+        <input id="s5-name" type="text" autocomplete="off" placeholder="예: 보온 텀블러 500ml">
+      </div>
+      <div class="field2">
+        <div class="field">
+          <label for="s5-brand">브랜드 (선택)</label>
+          <input id="s5-brand" type="text" autocomplete="off" placeholder="예: 내브랜드">
+        </div>
+        <div class="field">
+          <label for="s5-price">가격(원, 선택)</label>
+          <input id="s5-price" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 29000">
+        </div>
+      </div>
+      <div class="field">
+        <label>카테고리</label>
+        <div class="chiprow" id="s5-cats">
+          <button type="button" class="chip" data-s5cat="뷰티" aria-pressed="false">뷰티</button>
+          <button type="button" class="chip" data-s5cat="리빙" aria-pressed="true">리빙</button>
+          <button type="button" class="chip" data-s5cat="식품" aria-pressed="false">식품</button>
+          <button type="button" class="chip" data-s5cat="패션" aria-pressed="false">패션</button>
+          <button type="button" class="chip" data-s5cat="가전" aria-pressed="false">가전</button>
+          <button type="button" class="chip" data-s5cat="기타" aria-pressed="false">기타</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="s5-target">핵심 타겟·상황</label>
+        <input id="s5-target" type="text" autocomplete="off" placeholder="예: 선물용, 민감성 피부">
+        <div class="chiprow" style="margin-top:6px" id="s5-target-chips">
+          <button type="button" class="chip" data-s5t="선물용" aria-pressed="false">선물용</button>
+          <button type="button" class="chip" data-s5t="민감성" aria-pressed="false">민감성</button>
+          <button type="button" class="chip" data-s5t="가성비" aria-pressed="false">가성비</button>
+          <button type="button" class="chip" data-s5t="1인가구" aria-pressed="false">1인가구</button>
+          <button type="button" class="chip" data-s5t="학생" aria-pressed="false">학생</button>
+          <button type="button" class="chip" data-s5t="육아" aria-pressed="false">육아</button>
+        </div>
+      </div>
+      <button type="button" class="btn wide" id="s5-gen">테스트 질문 5개 만들기</button>
+      <div class="state-line" id="s5-state" hidden></div>
+    </div>
+
+    <div id="s5-out" hidden>
+      <div id="s5-list"></div>
+      <button type="button" class="btn-sm" id="s5-copy-all" data-copy="s5-copyall" style="display:block; width:100%; margin-top:10px; padding:10px 12px; font-size:12.5px">📋 질문 5개 + 기록 요령 한번에 복사</button>
+      <div id="s5-copyall" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>🗂 AI가 주로 긁어가는 출처 자가 점검 <span class="badge" id="s5-src-score">0/5</span></h2>
+      <p class="muted">AI는 우리 상품을 발명하지 않고, 웹에서 읽은 것만 인용합니다. 아래 5곳에 글이 있는지만 보면 돼요. 모두 체크되면 인용될 재료는 갖춘 상태입니다.</p>
+      <div class="chk-list" id="s5-src-list"></div>
+      <div class="s5-note" style="margin-top:10px">비어 있는 칸이 지금 순위가 낮은 이유일 가능성이 큽니다.</div>
+    </div>
+
+    <div class="card">
+      <h2>🧱 기존 몰은 그대로, AI 노출만 올리는 3단계 <span class="badge">실행 순서</span></h2>
+      <p class="muted">스마트스토어·카페24·자사몰의 원본 상세페이지와 관리자 화면은 건드리지 않습니다. 아래 3단계는 <b>AI가 읽을 수 있는 공개 페이지</b>를 따로 두는 방식이에요.</p>
+      <ul class="steps">
+        <li><b class="num">1</b><div><b>공개 상품 정보 전용 페이지를 따로 붙입니다</b><br>원본 상세페이지는 그대로 두고, 봇이 읽어도 문제없는 정보(상품명·스펙·가격·배송·FAQ)만 모은 페이지를 <code>/ai-catalog/</code> 같은 경로에 하나 만듭니다. 이 경로만 robots.txt에서 열어주면 됩니다.</div></li>
+        <li><b class="num">2</b><div><b>질문형 콘텐츠를 쌓습니다</b><br>진단에서 나온 실제 질문("가성비 덤블러 어떤 게 좋아?")을 그대로 제목으로 씁니다. 자사몰 페이지·네이버 블로그·스레드·유튜브 설명란에 같은 내용을 채널에 맞는 형태로 나눠 놓습니다.</div></li>
+        <li><b class="num">3</b><div><b>2~4주 주기로 같은 질문으로 다시 잽니다</b><br>한 번 올리고 끝이 아닙니다. 같은 질문을 같은 조건으로 다시 물어 <b>언급 비율·순위·출처</b>가 바뀌었는지 기록합니다. 오른 항목은 남기고, 안 오른 것만 문장과 채널을 고칩니다.</div></li>
+      </ul>
+      <div class="sec-tip">
+        🔒 <b>보안은 페이지를 나눠서 지킵니다.</b> AI 봇에게 여는 것은 <code>/ai-catalog/</code> 같은 공개 경로 하나입니다. <code>/admin/</code>·<code>/mypage/</code>·<code>/order/</code>는 robots.txt에서 막고, 주문·회원·관리자 정보는 그 페이지에 넣지 않습니다. robots.txt는 봇에게 보내는 안내문이므로, 관리자 페이지는 별도 로그인·권한으로 잠그는 것이 기본입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💬 셀러가 가장 많이 묻는 질문 <span class="badge">현실적인 답변</span></h2>
+      <details class="s5-q">
+        <summary>네이버 SEO나 쇼핑 광고랑 겹치지 않나요?</summary>
+        <p>겹치지 않습니다. 네이버·쿠팡 안에서의 노출은 그대로 두고, AI가 답을 만들 때 인용되는 영역만 채우는 작업이에요. 지금 하고 있는 블로그·광고를 멈출 필요는 없고, 오히려 블로그 글이 AI 출처로 잡히면 같이 올라갑니다.</p>
+      </details>
+      <details class="s5-q">
+        <summary>스마트스토어·오픈마켓 셀러도 적용할 수 있나요?</summary>
+        <p>네. 플랫폼 상세페이지를 직접 고칠 권한이 없어도 됩니다. 플랫폼 안 페이지는 그대로 두고, 내가 관리할 수 있는 공개 채널(내 도메인·블로그·유튜브 설명란)에 AI가 읽을 정보를 두는 방식이라 입점 셀러에게 오히려 더 맞습니다.</p>
+      </details>
+      <details class="s5-q">
+        <summary>반영까지 보통 얼마나 걸리나요?</summary>
+        <p>새로 만든 페이지와 글이 AI 답변에 반영되기까지 보통 2주에서 4주 걸립니다. 그래서 첫 측정은 작업 직후가 아니라 2~4주 뒤에 하고, 그 뒤로도 2~4주 주기로 다시 재는 것을 권합니다. AI 답변은 같은 질문에도 매번 조금씩 달라지므로, 한 번의 결과로 판단하지 말고 3회 이상 평균으로 보세요.</p>
+      </details>
+      <details class="s5-q">
+        <summary>관리자·주문 페이지 보안은 괜찮나요?</summary>
+        <p>AI 봇에게 열지 않는 것이 기본입니다. 허용하는 경로는 공개 상품 정보 페이지 하나이고, <code>/admin/</code>·<code>/mypage/</code>·<code>/order/</code> 같은 경로는 robots.txt에서 막습니다. robots.txt는 봇에게 보내는 안내문이라 그 자체가 보안 장치는 아니므로, 관리자 페이지는 로그인·권한 설정으로 따로 잠가야 합니다. 공개 페이지에는 개인정보·주문 정보·관리 화면을 넣지 마세요.</p>
+      </details>
+      <details class="s5-q">
+        <summary>상품이 수백 개인데 전부 다 해야 하나요?</summary>
+        <p>아닙니다. AI에 자주 물어볼 만한 대표 상품 3~5개부터 시작하세요. 마진이 남고 후기가 쌓인 상품, 선물·계절 수요가 있는 상품이 먼저입니다. 하나에서 순위가 오르는 것을 확인한 뒤 같은 형식으로 넓히면 됩니다.</p>
+      </details>
+      <details class="s5-q">
+        <summary>효과는 어떻게 확인하나요?</summary>
+        <p>위의 질문 생성기로 만든 5개 질문을 2~4주 전후로 같은 조건에서 다시 물어, ✔ 답변에 우리 브랜드가 나오는 비율 ✔ 같은 질문에서 몇 번째로 나오는지 ✔ 출처에 우리 사이트·블로그가 있는지 세 줄로 기록하세요. 화면 갈무리를 남기면 나중에 비교하기 쉽습니다.</p>
+      </details>
     </div>
   </section>
 
@@ -1101,6 +1289,226 @@ const GeoGen = (function(){
   hit("ai_geo_day_" + kstYmd());
 })();
 
+
+/* ─────────────────────────────────────────────────────────────
+   5번 탭 · 셀러용 AI 검색 테스트 질문 생성기 + 출처 자가 점검
+   서버 없이 브라우저에서만 계산한다(미니앱·공개 웹 공통).
+   ───────────────────────────────────────────────────────────── */
+(function(){
+  var gen = document.getElementById("s5-gen");
+  if (!gen) return;
+
+  var el = {
+    name: document.getElementById("s5-name"),
+    brand: document.getElementById("s5-brand"),
+    price: document.getElementById("s5-price"),
+    target: document.getElementById("s5-target"),
+    cats: document.getElementById("s5-cats"),
+    tchips: document.getElementById("s5-target-chips"),
+    state: document.getElementById("s5-state"),
+    out: document.getElementById("s5-out"),
+    list: document.getElementById("s5-list"),
+    copyAll: document.getElementById("s5-copyall")
+  };
+
+  var cat = store.get("geo5_cat", "리빙");
+  var FIELDS = ["name", "brand", "price", "target"];
+
+  function clean(s){ return (s == null ? "" : String(s)).replace(/\s+/g, " ").trim(); }
+  function esc(s){
+    return clean(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function tokens(){
+    return clean(el.target.value).split(/[,·/]/).map(function(t){ return t.trim(); }).filter(Boolean);
+  }
+  function say(msg, kind){
+    if (!el.state) return;
+    el.state.textContent = msg;
+    el.state.className = "state-line" + (kind ? " " + kind : "");
+    el.state.hidden = !msg;
+  }
+
+  /* ── 입력값 유지 ── */
+  FIELDS.forEach(function(k){
+    if (el[k] && el[k].value === "") el[k].value = store.get("geo5_" + k, "");
+    if (el[k]) el[k].addEventListener("input", function(){ store.set("geo5_" + k, el[k].value); });
+  });
+
+  function paintCats(){
+    if (!el.cats) return;
+    var btns = el.cats.querySelectorAll("[data-s5cat]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-s5cat") === cat ? "true" : "false");
+    }
+  }
+  function paintTargetChips(){
+    if (!el.tchips) return;
+    var t = tokens();
+    var btns = el.tchips.querySelectorAll("[data-s5t]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed", t.indexOf(btns[i].getAttribute("data-s5t")) >= 0 ? "true" : "false");
+    }
+  }
+
+  if (el.cats){
+    el.cats.addEventListener("click", function(e){
+      var b = e.target.closest("[data-s5cat]");
+      if (!b) return;
+      cat = b.getAttribute("data-s5cat");
+      store.set("geo5_cat", cat);
+      paintCats();
+    });
+  }
+  if (el.tchips){
+    el.tchips.addEventListener("click", function(e){
+      var b = e.target.closest("[data-s5t]");
+      if (!b) return;
+      var word = b.getAttribute("data-s5t");
+      var t = tokens();
+      var at = t.indexOf(word);
+      if (at >= 0) t.splice(at, 1); else t.push(word);
+      el.target.value = t.join(", ");
+      store.set("geo5_target", el.target.value);
+      paintTargetChips();
+    });
+  }
+  if (el.target) el.target.addEventListener("input", paintTargetChips);
+
+  /* ── 질문 5개 만들기 ── */
+  var CAT_WORD = { "뷰티": "뷰티 제품", "리빙": "생활용품", "식품": "식품", "패션": "패션 아이템", "가전": "가전제품", "기타": "제품" };
+
+  function build(d){
+    var name = d.name, brand = d.brand, target = d.target, pv = d.price;
+    var thing = CAT_WORD[d.cat] || d.cat;
+    var cond = target ? target + " 조건으로 " : "";
+    var qs = [];
+
+    qs.push({
+      tag: "노출 확인",
+      q: cond + thing + " 추천해줘. " + name + "도 후보에 넣고 장단점 비교해줘.",
+      why: "보는 것 : 1번 브랜드 언급 비율 — 답변에 우리 이름이 한 번이라도 나오는지"
+    });
+    qs.push({
+      tag: "순위 확인",
+      q: cond + thing + " 사려는데 지금 많이 추천되는 브랜드 5개만 순서대로 알려줘. 가격과 추천 이유도 같이.",
+      why: "보는 것 : 2번 상황·카테고리별 순위 — 5개 중 몇 번째에 우리 브랜드가 있는지"
+    });
+    qs.push({
+      tag: "조건 매칭",
+      q: pv ? cond + thing + " 예산 " + pv + "원 이하로 추천해줘. " + name + "도 조건에 맞으면 같이 넣어줘."
+            : cond + thing + " 고를 때 가장 중요한 기준 3개 알려줘. " + name + "도 그 기준에 맞아?",
+      why: "보는 것 : 3번 소비자 질문 — 우리가 생각한 타겟·예산 조건에서도 골라주는지"
+    });
+    qs.push({
+      tag: "브랜드 신뢰",
+      q: brand ? brand + " " + thing + " 어때? " + name + " 후기랑 단점 위주로 알려줘."
+               : name + " 후기랑 단점 위주로 알려줘. 비슷한 " + thing + "도 하나 추천해줘.",
+      why: "보는 것 : 1·4번 — 후기·단점을 답할 근거 글이 우리 채널에 있는지"
+    });
+    qs.push({
+      tag: "출처 확인",
+      q: brand ? "방금 답변에서 참고한 사이트 링크를 전부 보여줘. " + brand + " 공식몰이나 블로그도 있었어?"
+               : "방금 답변에서 참고한 사이트 링크를 전부 보여줘. " + name + " 정보는 어디서 찾았어?",
+      why: "보는 것 : 4번 참고 출처 — 자사몰·블로그·유튜브가 인용 목록에 있는지 (위 질문을 물은 직후에 이어서 붙여넣으세요)"
+    });
+    return qs;
+  }
+
+  function render(qs, d){
+    el.list.innerHTML = qs.map(function(it, i){
+      var id = "s5-q" + (i + 1);
+      return '<div class="q5-card">' +
+        '<div class="q5-head"><b><em>' + (i + 1) + '</em>' + esc(it.tag) + '</b>' +
+          '<button type="button" class="btn-sm" data-copy="' + id + '">📋 복사</button></div>' +
+        '<div class="q5-text" id="' + id + '">' + esc(it.q) + '</div>' +
+        '<div class="q5-why">' + esc(it.why) + '</div>' +
+      '</div>';
+    }).join("");
+
+    if (el.copyAll){
+      var head = "[AI 검색 노출 테스트 · " + d.name + "]\n" +
+        "카테고리: " + d.cat + (d.target ? " / 타겟: " + d.target : "") + (d.price ? " / 가격: " + d.price + "원" : "") + "\n\n" +
+        "아래 질문을 ChatGPT·Perplexity·Gemini 중 2곳 이상에 하나씩 그대로 붙여넣고, 답변마다 3줄로 적어두세요.\n" +
+        "(1) 우리 브랜드가 나왔는지 (2) 몇 번째로 나왔는지 (3) 출처 링크에 우리 사이트·블로그가 있는지\n" +
+        "같은 질문을 3일 뒤에 한 번 더 물으면 AI별 편차를 걸러낼 수 있어요.\n\n";
+      var body = qs.map(function(it, i){ return (i + 1) + ") " + it.q; }).join("\n\n");
+      el.copyAll.textContent = head + body + "\n";
+    }
+    if (el.out) el.out.hidden = false;
+  }
+
+  function generate(scroll){
+    var pv = clean(el.price.value);
+    try{ pv = GeoGen.fmtPrice(el.price.value); }catch(e){}
+    if (pv === "0") pv = "";
+    var d = {
+      name: clean(el.name.value),
+      brand: clean(el.brand.value),
+      price: pv,
+      cat: cat,
+      target: clean(el.target.value)
+    };
+    if (!d.name){
+      say("상품명만 넣으면 바로 만들어져요. 상품명을 입력해 주세요.", "warn");
+      try{ el.name.focus(); }catch(e){}
+      return;
+    }
+    FIELDS.forEach(function(k){ store.set("geo5_" + k, el[k].value); });
+    store.set("geo5_cat", cat);
+    render(build(d), d);
+    say("✅ 테스트 질문 5개를 만들었어요. 하나씩 복사해 ChatGPT·Perplexity·Gemini에 붙여넣으세요.", "ok");
+    if (scroll !== false){
+      try{ el.out.scrollIntoView({ block: "start", behavior: "smooth" }); }catch(e){}
+    }
+  }
+
+  gen.addEventListener("click", function(){ generate(true); });
+  el.name.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); generate(true); }
+  });
+
+  paintCats();
+  paintTargetChips();
+  if (clean(el.name.value)) generate(false);
+
+  /* ── AI가 주로 긁어가는 출처 자가 점검 ── */
+  var SOURCES = [
+    { id: "src1", t: "자사몰 상품 상세의 텍스트", d: "스펙·성분·사이즈·가격이 통이미지가 아니라 글자로 들어가 있는지" },
+    { id: "src2", t: "공개 상품 정보 전용 페이지(/ai-catalog/ 등)", d: "봇이 읽어도 되는 정보만 모아 둔 경로가 따로 있는지" },
+    { id: "src3", t: "네이버 블로그 리뷰·사용 후기 글", d: "상품명과 사용 상황이 들어간 글이 내 블로그에 쌓였는지" },
+    { id: "src4", t: "스레드·커뮤니티 후기 글", d: "실사용 후기가 짧게라도 남아 있는지" },
+    { id: "src5", t: "유튜브 영상 설명란의 상품 링크·설명", d: "영상 설명에 상품명·가격·구매 링크가 글로 적혀 있는지" }
+  ];
+
+  function renderSources(){
+    var root = document.getElementById("s5-src-list");
+    if (!root) return;
+    var done = 0;
+    root.innerHTML = SOURCES.map(function(s){
+      var on = store.get("geo5_src_" + s.id, "0") === "1";
+      if (on) done++;
+      return '<div class="chk-item' + (on ? " done" : "") + '" data-sid="' + s.id + '">' +
+        '<div class="chk-box">' + (on ? "✓" : "") + '</div>' +
+        '<div class="chk-txt"><b>' + s.t + '</b><span>' + s.d + '</span></div>' +
+      '</div>';
+    }).join("");
+    var badge = document.getElementById("s5-src-score");
+    if (badge) badge.textContent = done + "/" + SOURCES.length;
+  }
+
+  var srcRoot = document.getElementById("s5-src-list");
+  if (srcRoot){
+    srcRoot.addEventListener("click", function(e){
+      var item = e.target.closest(".chk-item");
+      if (!item) return;
+      var id = item.getAttribute("data-sid");
+      var cur = store.get("geo5_src_" + id, "0") === "1";
+      store.set("geo5_src_" + id, cur ? "0" : "1");
+      renderSources();
+    });
+  }
+  renderSources();
+})();
 </script>
 </body>
 </html>
