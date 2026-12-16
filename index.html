@@ -609,13 +609,13 @@ Disallow: /order/</pre>
     
     <div class="card">
       <h2>⚡ 1초 맞춤 GEO 코드 생성기 <span class="badge ok">브라우저에서 바로</span></h2>
-      <p class="muted">이 페이지는 서버 없이 브라우저에서만 돌아가서 쇼핑몰 링크를 직접 긁어오지 않아요(카페24·쿠팡·무신사 등은 봇 차단·CORS). 대신 아래 5칸만 채우면 1초 만에 내 상품 전용 코드가 나옵니다. 링크 자동 진단은 피클 앱의 이 가이드에서 쓸 수 있어요.</p>
+      <p class="muted">이 페이지는 서버 없이 브라우저에서만 돌아가서 쇼핑몰 링크를 직접 긁어오지 않아요(카페24·쿠팡·무신사 등은 봇 차단·CORS). 대신 아래 입력칸만 채우면 1초 만에 내 상품 전용 코드와 비교표가 나옵니다. 링크 자동 진단은 피클 앱의 이 가이드에서 쓸 수 있어요.</p>
     </div>
     
 
     <div class="card" id="builder-card">
       <h2>⚡ 1초 맞춤 GEO 코드 빌더 + MD 실전 추천 키워드 <span class="badge ok">즉시 생성</span></h2>
-      <p class="muted">상품 정보만 넣으면 <b>Product JSON-LD · FAQ 스키마 · llms.txt · OG 태그 · 상황별 추천 키워드</b>가 한 번에 나와요. 각 칸은 개별 복사할 수 있어요.</p>
+      <p class="muted">상품 정보만 넣으면 <b>Product JSON-LD · FAQ 스키마 · llms.txt · OG 태그 · 상황별 추천 키워드 · 경쟁 제품 비교표</b>가 한 번에 나와요. 각 칸은 개별 복사할 수 있어요.</p>
 
       <div class="field">
         <label for="f-name">상품명 *</label>
@@ -653,8 +653,13 @@ Disallow: /order/</pre>
           <input id="f-f3" type="text" autocomplete="off" placeholder="예: 가성비">
         </div>
       </div>
+      <div class="field">
+        <label for="f-edge">타사·일반 제품 대비 핵심 강점 (선택)</label>
+        <input id="f-edge" type="text" autocomplete="off" placeholder="예: 저자극 약산성, 1회분 개별포장, 48시간 보습">
+        <p class="muted" style="margin-top:5px">⑥ 경쟁 비교표에 들어갈 항목이에요. 쉼표로 2~4개까지 구분해 넣고, <b>비워 두면 핵심 특징으로 기본 비교 틀</b>을 만들어 드려요.</p>
+      </div>
 
-      <button type="button" class="btn wide" id="gen-btn">맞춤 코드 4종 생성</button>
+      <button type="button" class="btn wide" id="gen-btn">맞춤 코드 5종 + 경쟁 비교표 생성</button>
       <div class="state-line" id="gen-state" hidden></div>
     </div>
 
@@ -694,6 +699,14 @@ Disallow: /order/</pre>
         </div>
         <div class="code-wrap"><pre id="out-keywords"></pre></div>
       </div>
+      <div class="out-card">
+        <div class="out-head">
+          <b>⑥ 경쟁 제품 대비 차이점 비교표</b>
+          <button type="button" class="btn-sm" data-copy="out-compare">📋 복사</button>
+        </div>
+        <p class="muted" style="margin-top:6px">HTML 표 + AI 요약 문구예요. 상품 페이지나 <code>/ai-catalog/</code>에 그대로 붙여넣으면 AI가 비교 근거를 직접 인용합니다.</p>
+        <div class="code-wrap"><pre id="out-compare"></pre></div>
+      </div>
     </div>
   </section>
 
@@ -730,6 +743,24 @@ Disallow: /order/</pre>
         </div>
       </div>
       <div class="s5-note">순서가 중요합니다. 먼저 숫자로 진단하고, 어느 질문·어느 채널부터 고칠지 정한 다음에 콘텐츠를 만들면 됩니다. 상세페이지를 처음부터 다시 만드는 일은 마지막에 해도 늦지 않아요.</div>
+    </div>
+
+    <div class="card">
+      <h2>🔎 기존 검색·광고(SEO) vs AI 추천(GEO/AEO) <span class="badge">한눈 비교</span></h2>
+      <p class="muted">같은 상품이라도 노출되는 자리가 다릅니다. 지금 하시는 일이 어느 쪽에 걸리는지부터 이 표로 확인하세요.</p>
+      <table class="cmp">
+        <thead>
+          <tr><th>비교 항목</th><th>기존 검색·광고 (SEO)</th><th>AI 추천 (GEO/AEO)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>노출 방식</td><td>검색 결과 링크·광고 지면에 위에서부터 나열</td><td class="hi">AI 답변 문장 안에 후보 1~3개로 직접 언급</td></tr>
+          <tr><td>고객 행동</td><td>키워드 검색 → 링크 클릭 → 여러 페이지 비교</td><td class="hi">"선물용 텀블러 추천해 줘" 질문 → 정리된 답만 읽음</td></tr>
+          <tr><td>AI가 고르는 핵심 근거</td><td>키워드 일치도·광고 입찰가·클릭률</td><td class="hi">가격·스펙·비교표·후기 같은 글자 근거와 인용된 출처</td></tr>
+          <tr><td>비용·자산성</td><td>노출될 때마다 광고비, 끄면 순위도 멈춤</td><td class="hi">한 번 만든 페이지·글이 계속 남는 자산(점검 2~4주 주기)</td></tr>
+          <tr><td>성과 확인</td><td>노출 수·클릭 수·전환율</td><td class="hi">같은 질문에 브랜드가 나오는 비율·순위·인용 출처</td></tr>
+        </tbody>
+      </table>
+      <div class="s5-note">갈아타는 게 아니라 나란히 쌓는 것입니다. 네이버·쿠팡 노출은 그대로 두고, AI 답변에 인용될 글자 재료를 같이 만드는 작업이에요.</div>
     </div>
 
     <div class="card">
@@ -1028,6 +1059,7 @@ const GeoGen = (function(){
       category: clean(d.category, "리빙"),
       target: clean(d.target, "실사용자"),
       features: feats.length ? feats : ["핵심 특징"],
+      edges: clean(d.edges, ""),
       url: clean(d.url, "https://내쇼핑몰.com/product/1"),
       image: clean(d.image, "https://내쇼핑몰.com/images/product.jpg"),
       description: clean(d.description, "")
@@ -1045,6 +1077,18 @@ const GeoGen = (function(){
     if (ch >= "0" && ch <= "9") return w + ("0178".indexOf(ch) >= 0 ? withB : withoutB);
     if (low === "g" && w.length > 1 && w.charAt(w.length - 2).toLowerCase() === "n") return w + withB;
     return w + ("lmn".indexOf(low) >= 0 ? withB : withoutB);
+  }
+
+  function escHtml(s){
+    return clean(s, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function splitList(s){
+    var out = [];
+    String(s == null ? "" : s).replace(/[·、/|;]/g, ",").split(",").forEach(function(t){
+      var v = clean(t, "");
+      if (v && out.indexOf(v) === -1) out.push(v);
+    });
+    return out;
   }
 
   function make(d0){
@@ -1152,7 +1196,60 @@ const GeoGen = (function(){
       "· 비교 문구: \"" + f1I + " 중요하면 " + name + ", " + f2Eul + " 우선하면 다른 대안이 낫습니다. " + nameEun + " " + f3 + "까지 챙긴 경우에 유리합니다.\"\n" +
       "· AI 인용용 한 줄: \"" + name + " | " + brand + " | " + pv + "원 | " + target + " | " + f1 + "·" + f2 + "·" + f3 + "\"\n";
 
-    return { product: product, faq: faq, og: og, llms: llms, keywords: keywords };
+    /* ⑥ 경쟁 제품 대비 차이점 비교표 — 강점 입력이 없으면 핵심 특징으로 기본 틀 */
+    var edges = splitList(d.edges).slice(0, 4);
+    var realFeats = d.features.filter(function(f){ return f && f !== "핵심 특징"; });
+    var cmpItems = edges.slice(0, 3);
+    if (cmpItems.length < 3){
+      for (var ci = 0; ci < realFeats.length && cmpItems.length < 3; ci++){
+        if (cmpItems.indexOf(realFeats[ci]) === -1) cmpItems.push(realFeats[ci]);
+      }
+    }
+    var priceCell = (dp === "0") ? "[가격 입력]" : pv + "원";
+    var targetDisp = target.replace(/\s*,\s*/g, "·");
+    var cmpList = cmpItems.join("·");
+    var cmpRows = cmpItems.map(function(it){
+      return "    <tr><td>" + escHtml(it) + "</td><td>○</td><td>[확인 필요]</td></tr>";
+    }).join("\n");
+    if (!cmpRows) cmpRows = "    <tr><td>[비교할 강점 입력]</td><td>[직접 입력]</td><td>[확인 필요]</td></tr>";
+    cmpRows += "\n    <tr><td>가격</td><td>" + escHtml(priceCell) + "</td><td>[비교가 확인]</td></tr>";
+    var cmpSum;
+    if (edges.length){
+      cmpSum = name + "(" + brand + ")는 " + josa(targetDisp, "을", "를") + " 위한 " + cat + " 상품으로, " +
+        josa(cmpList, "을", "를") + " 갖췄습니다. 가격은 " + priceCell + "입니다. 일반·타사 제품과 비교하면 " + edges[0] + "에서 차이가 있습니다.";
+    } else if (cmpItems.length){
+      cmpSum = name + "(" + brand + ")는 " + josa(targetDisp, "을", "를") + " 위한 " + cat + " 상품입니다. 가격은 " + priceCell + "이며, 일반 제품과 비교할 때 " + cmpList + " 항목을 기준으로 차이를 정리했습니다.";
+    } else {
+      cmpSum = name + "(" + brand + ")는 " + josa(targetDisp, "을", "를") + " 위한 " + cat + " 상품입니다. 가격은 " + priceCell + "이며, 일반 제품과 비교할 강점 항목을 표에 채워 넣으면 AI가 그대로 인용합니다.";
+    }
+    cmpSum += " → ○와 [확인 필요] 자리를 실제 수치로 바꿔 주세요.";
+    var compare =
+      "<!-- 경쟁 제품 대비 차이점 비교표 · 상품 상세페이지나 /ai-catalog/ 경로에 그대로 붙여넣기 -->\n" +
+      "<style>\n" +
+      ".geocmp-wrap{max-width:720px}\n" +
+      ".geocmp{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}\n" +
+      ".geocmp caption{caption-side:top;text-align:left;font-size:13px;color:#5E6373;padding:0 0 8px}\n" +
+      ".geocmp th,.geocmp td{border:1px solid #DDE1EC;padding:8px 10px;text-align:left;vertical-align:top}\n" +
+      ".geocmp thead th{background:#F4F5F9;font-size:13px}\n" +
+      ".geocmp tbody td:first-child{font-weight:700}\n" +
+      ".geocmp-sum{margin:10px 0 0;font-size:14px}\n" +
+      ".geocmp-note{margin:6px 0 0;font-size:12px;color:#5E6373}\n" +
+      "@media (max-width:420px){.geocmp{font-size:13px}.geocmp th,.geocmp td{padding:7px 8px}}\n" +
+      "</style>\n" +
+      '<div class="geocmp-wrap">\n' +
+      "  <h2>" + escHtml(name) + " vs 일반·타사 제품, 무엇이 다른가요?</h2>\n" +
+      '  <table class="geocmp">\n' +
+      "    <caption>" + escHtml(brand) + " " + escHtml(name) + " · " + escHtml(cat) + " 비교</caption>\n" +
+      "    <thead>\n" +
+      "      <tr><th>비교 항목</th><th>" + escHtml(brand) + " " + escHtml(name) + "</th><th>일반·타사 제품</th></tr>\n" +
+      "    </thead>\n" +
+      "    <tbody>\n" + cmpRows + "\n    </tbody>\n" +
+      "  </table>\n" +
+      '  <p class="geocmp-sum">' + escHtml(cmpSum) + "</p>\n" +
+      '  <p class="geocmp-note">※ ○와 [확인 필요] 자리에 실제 수치·조건을 채운 뒤 게시하세요. AI는 이 표의 글자를 그대로 읽고 인용합니다.</p>\n' +
+      "</div>";
+
+    return { product: product, faq: faq, og: og, llms: llms, keywords: keywords, compare: compare };
   }
 
   return { make: make, fmtPrice: fmtPrice };
@@ -1168,6 +1265,7 @@ const GeoGen = (function(){
     f1: document.getElementById("f-f1"),
     f2: document.getElementById("f-f2"),
     f3: document.getElementById("f-f3"),
+    edge: document.getElementById("f-edge"),
     genBtn: document.getElementById("gen-btn"),
     genState: document.getElementById("gen-state"),
     outputs: document.getElementById("outputs"),
@@ -1180,12 +1278,12 @@ const GeoGen = (function(){
   function keyOf(id){ return "geo_b_" + id; }
 
   function loadDraft(){
-    ["name", "brand", "price", "target", "f1", "f2", "f3"].forEach(function(k){
+    ["name", "brand", "price", "target", "f1", "f2", "f3", "edge"].forEach(function(k){
       if (el[k]) el[k].value = store.get(keyOf(k), "");
     });
   }
   function saveDraft(){
-    ["name", "brand", "price", "target", "f1", "f2", "f3"].forEach(function(k){
+    ["name", "brand", "price", "target", "f1", "f2", "f3", "edge"].forEach(function(k){
       if (el[k]) store.set(keyOf(k), el[k].value);
     });
   }
@@ -1209,7 +1307,8 @@ const GeoGen = (function(){
       price: el.price.value,
       category: cat,
       target: el.target.value,
-      features: [el.f1.value, el.f2.value, el.f3.value]
+      features: [el.f1.value, el.f2.value, el.f3.value],
+      edges: el.edge ? el.edge.value : ""
     };
   }
   function fill(d){
@@ -1230,7 +1329,7 @@ const GeoGen = (function(){
     saveDraft();
   }
   function render(codes){
-    ["product", "faq", "llms", "og", "keywords"].forEach(function(k){
+    ["product", "faq", "llms", "og", "keywords", "compare"].forEach(function(k){
       var node = document.getElementById("out-" + k);
       if (node) node.textContent = codes[k] || "";
     });
@@ -1246,7 +1345,7 @@ const GeoGen = (function(){
     var codes = GeoGen.make(d);
     render(codes);
     saveDraft();
-    say("✅ 맞춤 코드 4종과 추천 키워드를 만들었어요. 아래에서 항목별로 복사하세요.", "ok");
+    say("✅ 맞춤 코드 5종과 경쟁 비교표를 만들었어요. 아래에서 항목별로 복사하세요.", "ok");
     if (!silent){
       try{ el.outputs.scrollIntoView({ block: "start", behavior: "smooth" }); }catch(e){}
     }
