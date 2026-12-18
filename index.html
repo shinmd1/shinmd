@@ -172,7 +172,7 @@
   }
   .footer-tip code{font-family:"JetBrains Mono", monospace; font-size:11.5px}
 
-  /* ── 4번 탭: 진단·생성기 ── */
+  /* ── 5번 탭: 진단·생성기 ── */
   .url-row{display:flex; gap:8px; margin-top:12px; align-items:stretch}
   .url-field{
     flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:7px;
@@ -298,7 +298,7 @@
     letter-spacing:-.005em; word-break:keep-all; overflow-wrap:anywhere;
   }
 
-  /* ── 5번 탭: 셀러용 GEO 진단·소개 ── */
+  /* ── 1번 탭: 셀러용 GEO 진단·소개 ── */
   .s5-hero{background:linear-gradient(165deg, var(--accent-soft) 0%, var(--card) 62%); border-color:var(--accent)}
   .s5-eyebrow{
     font-family:"JetBrains Mono", monospace; font-size:10.5px; font-weight:700;
@@ -362,18 +362,18 @@
   </header>
 
   <nav class="tabs" id="tabs" aria-label="가이드 메뉴">
-    <button type="button" class="tab" data-tab="principle" aria-pressed="true">1. 원리·구조</button>
-    <button type="button" class="tab" data-tab="check" aria-pressed="false">2. 핵심 점검표</button>
-    <button type="button" class="tab" data-tab="code" aria-pressed="false">3. 복붙 코딩 4종</button>
-    <button type="button" class="tab" data-tab="tools" aria-pressed="false">4. 맞춤 코드 생성기</button>
-    <button type="button" class="tab" data-tab="intro" aria-pressed="false">5. 셀러용 GEO 진단·소개</button>
+    <button type="button" class="tab" data-tab="intro" aria-pressed="true">1. 셀러용 GEO 진단·소개</button>
+    <button type="button" class="tab" data-tab="principle" aria-pressed="false">2. 원리·구조</button>
+    <button type="button" class="tab" data-tab="check" aria-pressed="false">3. 핵심 점검표</button>
+    <button type="button" class="tab" data-tab="code" aria-pressed="false">4. 복붙 코딩 4종</button>
+    <button type="button" class="tab" data-tab="tools" aria-pressed="false">5. 맞춤 코드 생성기</button>
   </nav>
 
-  <!-- TAB 1: 원리 및 구조 -->
-  <section class="panel active" id="panel-principle">
+  <!-- TAB 2: 원리 및 구조 -->
+  <section class="panel" id="panel-principle">
     <div class="card">
       <h2>핵심 요약 · AI 추천을 타는 4가지 필수 조건 <span class="badge ok">써머리</span></h2>
-      <p class="muted" style="margin-bottom:10px">2번 <b>핵심 점검표(10항목)</b>의 알짜만 먼저 4줄로 묶었어.</p>
+      <p class="muted" style="margin-bottom:10px">3번 <b>핵심 점검표(10항목)</b>의 알짜만 먼저 4줄로 묶었어.</p>
       <ul class="steps">
         <li><b class="num">1</b><div><b>HTML 텍스트 &amp; 비교표:</b> 상세페이지 스펙·성분·경쟁 비교표(<code>&lt;table&gt;</code>)를 통이미지가 아닌 글자로 풀어야 AI가 읽어.</div></li>
         <li><b class="num">2</b><div><b>AI 봇 개방 &amp; 1초 요약:</b> <code>robots.txt</code>로 GPT·Perplexity 봇을 허용하고 루트에 <code>llms.txt</code> 브리핑을 올린다.</div></li>
@@ -438,7 +438,7 @@
     </div>
   </section>
 
-  <!-- TAB 3: 복붙 코딩 4종 -->
+  <!-- TAB 4: 복붙 코딩 4종 -->
   <section class="panel" id="panel-code">
     <div class="card" style="border-color:var(--accent); background:var(--accent-soft)">
       <h2>💡 사용 방법 · AI에게 내 제품용으로 커스텀하기 <span class="badge">복붙 10초 완성</span></h2>
@@ -589,7 +589,7 @@ Disallow: /order/</pre>
     </div>
   </section>
 
-  <!-- TAB 2: 체크리스트 -->
+  <!-- TAB 3: 체크리스트 -->
   <section class="panel" id="panel-check">
     <div class="score-box">
       <div>
@@ -602,7 +602,7 @@ Disallow: /order/</pre>
     <div class="chk-list" id="chk-list"></div>
   </section>
 
-  <!-- TAB 4: 자동 진단·생성기 -->
+  <!-- TAB 5: 자동 진단·생성기 -->
   <section class="panel" id="panel-tools">
     
 
@@ -710,8 +710,8 @@ Disallow: /order/</pre>
     </div>
   </section>
 
-  <!-- TAB 5: 셀러용 GEO 진단·소개 -->
-  <section class="panel" id="panel-intro">
+  <!-- TAB 1: 셀러용 GEO 진단·소개 -->
+  <section class="panel active" id="panel-intro">
     <div class="card s5-hero">
       <div class="s5-eyebrow">ONLINE SELLER · AI 검색 노출 진단</div>
       <h2 class="s5-title">대표님, AI 쇼핑 추천에 우리 상품 안 나와서 답답하시죠?</h2>
@@ -936,7 +936,7 @@ document.getElementById("tabs").addEventListener("click", (e) => {
 
 renderChecks();
 
-/* ── 코드 블록 복사 버튼(3·4번 탭 공용) ──
+/* ── 코드 블록 복사 버튼(4·5번 탭 공용) ──
    클립보드 API를 못 쓰는 브라우저(구형·인앱 브라우저)는 자동 선택으로 넘어가
    길게 눌러 복사하도록 안내한다. 버튼이 아무 일도 안 하는 상태를 만들지 않는다. */
 (function(){
@@ -996,7 +996,7 @@ renderChecks();
     }
   }
 
-  /* 3번 탭 프롬프트 복사 버튼 */
+  /* 4번 탭 프롬프트 복사 버튼 */
   var pbtn = document.getElementById("copy-prompt-btn");
   var ppre = document.getElementById("code-prompt");
   var pmark = document.getElementById("prompt-copy-state");
@@ -1006,7 +1006,7 @@ renderChecks();
     });
   }
 
-  /* 코드 복사 버튼(3·4번 탭) */
+  /* 코드 복사 버튼(4·5번 탭) */
   document.addEventListener("click", function(e){
     var btn = e.target.closest("[data-copy]");
     if (!btn) return;
@@ -1027,7 +1027,7 @@ renderChecks();
 
 
 /* ─────────────────────────────────────────────────────────────
-   4번 탭 공통 · 맞춤 GEO 코드 생성기(서버 없이 브라우저에서 계산)
+   5번 탭 공통 · 맞춤 GEO 코드 생성기(서버 없이 브라우저에서 계산)
    app.py 의 make_codes() 와 같은 규칙으로 같은 문자열을 만든다.
    ───────────────────────────────────────────────────────────── */
 const GeoGen = (function(){
@@ -1397,7 +1397,7 @@ const GeoGen = (function(){
 
 
 /* ─────────────────────────────────────────────────────────────
-   5번 탭 · 셀러용 AI 검색 테스트 질문 생성기 + 출처 자가 점검
+   1번 탭 · 셀러용 AI 검색 테스트 질문 생성기 + 출처 자가 점검
    서버 없이 브라우저에서만 계산한다(미니앱·공개 웹 공통).
    ───────────────────────────────────────────────────────────── */
 (function(){
