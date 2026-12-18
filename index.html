@@ -350,6 +350,8 @@
   }
   details.s5-q[open]{border-color:var(--accent); background:var(--card)}
   details.s5-q p{margin-top:8px; font-size:13px; line-height:1.65; color:var(--ink)}
+  /* 5번 탭 적용 후 검증 카드: 질문 열을 넓게 */
+  #verify-cmp th:first-child, #verify-cmp td:first-child{width:34%}
 </style>
 <style id="geo-guard-css">
 /* 공개 배포본 전용: 복사·드래그·길게 누르기 방지 (입력칸은 예외) */
@@ -748,7 +750,7 @@ Disallow: /order/</pre>
       </ul>
 
       <p class="muted" style="margin-top:14px; font-weight:800; color:var(--ink)">📝 전/후 비교 기록표 (이렇게 적어 두세요)</p>
-      <table class="cmp">
+      <table class="cmp" id="verify-cmp">
         <thead>
           <tr><th>질문 (브랜드명 없이)</th><th>적용 전 (오늘)</th><th>2~4주 후</th></tr>
         </thead>
