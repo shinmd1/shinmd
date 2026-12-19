@@ -356,7 +356,48 @@
   }
   details.s5-q[open]{border-color:var(--accent); background:var(--card)}
   details.s5-q p{margin-top:8px; font-size:13px; line-height:1.65; color:var(--ink)}
-  /* 6번 탭: 적용 후 AI 노출 검증 카드 — 질문 열을 넓게 */
+  /* 6번 탭: 적용 후 AI 노출 검증 카드 — 모바일 가독성(짧은 줄·불릿·여백) */
+  #verify-card .vc-lead{margin-top:10px; font-size:13px; line-height:1.75}
+  #verify-card .vc-lead-sub{display:inline-block; margin-top:4px; color:var(--muted); font-size:12.5px}
+  #verify-card .vc-quick{margin-top:16px; padding:14px 15px}
+  #verify-card .vc-quick-title{font-size:13.5px; font-weight:800; color:var(--accent); line-height:1.5}
+  #verify-card .vc-line{margin:9px 0 0; font-size:13px; line-height:1.7; color:var(--ink)}
+  #verify-card .vc-quote{
+    margin-top:9px; padding:10px 12px; border-radius:10px;
+    background:var(--card); border:1px dashed var(--accent);
+    font-family:"JetBrains Mono", "Pretendard", monospace;
+    font-size:12.5px; line-height:1.6; color:var(--ink); word-break:keep-all;
+  }
+  #verify-card .vc-ex{margin:7px 0 0; font-size:12px; line-height:1.65; color:var(--muted)}
+  #verify-card .vc-judge{margin:10px 0 0; padding-top:9px; border-top:1px dashed var(--accent);
+    font-size:12.5px; line-height:1.65; font-weight:700; color:var(--green)}
+  #verify-card .vc-steps{margin-top:16px; gap:12px}
+  #verify-card .vc-steps li{padding:14px 14px; gap:11px; line-height:1.65}
+  #verify-card .vc-step-title{display:block; font-size:14px; line-height:1.45}
+  #verify-card .vc-list{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:9px}
+  #verify-card .vc-list li{
+    position:relative; display:block; padding:0 0 0 15px; margin:0;
+    background:transparent; border:0; border-radius:0;
+    font-size:13px; line-height:1.7; color:var(--ink); word-break:keep-all;
+  }
+  #verify-card .vc-list li::before{
+    content:""; position:absolute; left:2px; top:9px; width:5px; height:5px;
+    border-radius:50%; background:var(--accent);
+  }
+  #verify-card .vc-sub{display:block; margin-top:3px; font-size:12px; color:var(--muted); line-height:1.6}
+  #verify-card .vc-examples{margin-top:11px; padding-top:10px; border-top:1px dashed var(--edge);
+    font-size:12px; color:var(--muted); line-height:1.7}
+  #verify-card .vc-head{margin:22px 0 0; font-size:13.5px; font-weight:800; color:var(--ink); line-height:1.5}
+  #verify-card .vc-head-sub{font-size:12px; font-weight:700; color:var(--muted)}
+  #verify-card #verify-cmp{margin-top:10px}
+  #verify-card #verify-cmp th, #verify-card #verify-cmp td{padding:11px 8px; line-height:1.65}
+  #verify-card #verify-cmp td{font-size:12.5px; word-break:keep-all}
+  #verify-card .vc-cmp-note{margin-top:9px; font-size:12px; line-height:1.65}
+  #verify-card .vc-points{margin-top:11px; gap:10px}
+  #verify-card .vc-points .s5-point{padding:12px 13px}
+  #verify-card .vc-points .s5-point b{font-size:13px; line-height:1.45}
+  #verify-card .vc-points .s5-point span{font-size:12.5px; line-height:1.7; margin-top:7px}
+  #verify-card .vc-note{margin-top:18px; padding-left:12px; font-size:12.5px; line-height:1.75}
   #verify-cmp th:first-child, #verify-cmp td:first-child{width:34%}
 </style>
 <style id="geo-guard-css">
@@ -746,40 +787,69 @@ Disallow: /order/</pre>
   <section class="panel" id="panel-verify">
     <div class="card" id="verify-card">
       <h2>🔎 적용 후 AI 노출 검증 <span class="badge">전/후 비교 가이드</span></h2>
-      <p class="muted">코드를 넣었다고 끝이 아니에요. AI가 내 상품을 실제로 읽고 추천하는지는 <b>적용 전·후에 같은 질문을 던져 비교</b>해야 확인됩니다. 아래 순서대로 하면 돼요.</p>
+      <p class="vc-lead">코드를 넣었다고 끝이 아니에요.<br>AI가 내 상품을 실제로 읽고 추천하는지는 <b>적용 전·후에 같은 질문을 던져 비교</b>해야 확인됩니다.<br><span class="vc-lead-sub">아래 순서대로 하면 돼요.</span></p>
 
-      <div class="sec-tip">
-        ⚡ <b>즉시 확인 — 지금 내 상세페이지를 AI가 읽는지 먼저 체크</b><br>
-        ChatGPT·퍼플렉시티·제미나이에서 <b>새 대화창(시크릿 모드 권장)</b>을 열고 <code>"브랜드명 + 제품명 특징/성분/가격 알려줘"</code>처럼 물어보세요. 예: <code>"내브랜드 보온 텀블러 500ml 성분·가격·특징 알려줘"</code>. 상세페이지의 핵심 정보가 정확히 요약되면 AI가 그 페이지를 이미 읽고 있다는 뜻이에요.
+      <div class="sec-tip vc-quick">
+        <div class="vc-quick-title">⚡ 즉시 확인 — 지금 내 상세페이지를 AI가 읽는지 먼저 체크</div>
+        <p class="vc-line">ChatGPT·퍼플렉시티·제미나이에서 <b>새 대화창(시크릿 모드 권장)</b>을 열고, 이렇게 물어보세요.</p>
+        <div class="vc-quote">"브랜드명 + 제품명 특징/성분/가격 알려줘"</div>
+        <p class="vc-ex">예: "내브랜드 보온 텀블러 500ml 성분·가격·특징 알려줘"</p>
+        <p class="vc-judge">✔ 판정 기준 — 상세페이지의 핵심 정보가 정확히 요약되면, AI가 그 페이지를 이미 읽고 있어요.</p>
       </div>
 
-      <ul class="steps">
-        <li><b class="num">1</b><div><b>적용 전 기준선 기록 — 지금 먼저 재 두기</b><br>내 브랜드명을 빼고 고객이 실제로 물을 <b>카테고리·고민 질문 5개</b>를 만듭니다. 예: <code>"30대 수분크림 추천"</code>, <code>"민감성 데일리 보습 크림 뭐가 좋아?"</code>, <code>"선물용 보온 텀블러 추천해 줘"</code>. <b>1번 탭의 🧪 AI 검색 테스트 질문 생성기</b>에서 상품명만 넣으면 5개가 바로 나와요. 같은 질문 5개를 ChatGPT·퍼플렉시티·제미나이 3곳에 똑같이 던지고 ✔ 내 제품이 나오는지 ✔ 몇 번째에 나오는지 ✔ 어떤 출처를 인용했는지 캡처해 둡니다(3곳 중 2곳 이상, 날짜 메모).</div></li>
-        <li><b class="num">2</b><div><b>뽑은 코드·내용을 상세페이지에 반영</b><br>5번 탭에서 생성한 <b>Product JSON-LD·FAQ 스키마·llms.txt·텍스트 요약·스펙 표·경쟁 비교표</b>를 상품 상세페이지 본문(스마트에디터 텍스트·표)이나 자사몰·블로그·유튜브 설명란에 넣습니다. 고칠 수 있는 건 플랫폼 안에서 고치고, <code>robots.txt</code>·<code>&lt;head&gt;</code>처럼 못 건드리는 부분만 공개 채널로 보완하세요.</div></li>
-        <li><b class="num">3</b><div><b>2~4주 뒤 같은 질문으로 재검증</b><br>새 글·페이지가 AI 답변에 반영되기까지 보통 2~4주 걸려요. 같은 조건(같은 AI·같은 질문·새 대화창)으로 <b>질문 5개를 다시 던져</b> 제품명·특장점·링크 인용이 새로 등장했는지 1번 캡처와 나란히 비교합니다. 오른 항목은 남기고, 안 오른 것만 문장과 채널을 고칩니다.</div></li>
+      <ul class="steps vc-steps">
+        <li><b class="num">1</b>
+          <div>
+            <b class="vc-step-title">적용 전 기준선 기록 — 지금 먼저 재 두기</b>
+            <ul class="vc-list">
+              <li>ChatGPT·퍼플렉시티·제미나이 <b>새 대화창(시크릿 모드 권장)</b> 열기</li>
+              <li>브랜드명 뺀 <b>카테고리·고민 질문 5개</b> 던지기<span class="vc-sub">1번 탭 🧪 AI 검색 테스트 질문 생성기에서 상품명만 넣으면 5개가 바로 나와요</span></li>
+              <li>내 제품 <b>노출 여부 · 몇 번째 순위 · 인용 출처</b> 캡처해 두기<span class="vc-sub">3곳 중 2곳 이상 · 날짜 메모</span></li>
+            </ul>
+            <div class="vc-examples">질문 예시: "30대 수분크림 추천" · "민감성 데일리 보습 크림 뭐가 좋아?" · "선물용 보온 텀블러 추천해 줘"</div>
+          </div>
+        </li>
+        <li><b class="num">2</b>
+          <div>
+            <b class="vc-step-title">뽑은 코드·내용을 상세페이지에 반영</b>
+            <ul class="vc-list">
+              <li>5번 탭에서 뽑은 <b>텍스트 요약·스펙 표·경쟁 비교표·JSON-LD</b>를 상세페이지 본문(스마트에디터 텍스트/표)에 넣기</li>
+              <li>플랫폼에서 못 고치는 <code>robots.txt</code>·<code>&lt;head&gt;</code> 등은 자사몰·블로그·유튜브 설명란으로 보완</li>
+            </ul>
+          </div>
+        </li>
+        <li><b class="num">3</b>
+          <div>
+            <b class="vc-step-title">2~4주 뒤 같은 질문으로 재검증</b>
+            <ul class="vc-list">
+              <li>2~4주 뒤, <b>같은 AI · 같은 질문 · 새 대화창</b>으로 질문 5개를 다시 던지기</li>
+              <li>제품명·특장점·링크 인용이 새로 등장했는지 <b>1번 캡처와 나란히 비교</b> → 오른 항목은 남기고, 안 오른 것만 문장·채널 고치기</li>
+            </ul>
+          </div>
+        </li>
       </ul>
 
-      <p class="muted" style="margin-top:14px; font-weight:800; color:var(--ink)">📝 전/후 비교 기록표 (이렇게 적어 두세요)</p>
+      <p class="vc-head">📝 전/후 비교 기록표 <span class="vc-head-sub">이렇게 적어 두세요</span></p>
       <table class="cmp" id="verify-cmp">
         <thead>
-          <tr><th>질문 (브랜드명 없이)</th><th>적용 전 (오늘)</th><th>2~4주 후</th></tr>
+          <tr><th>질문 *</th><th>적용 전 (오늘)</th><th>2~4주 후</th></tr>
         </thead>
         <tbody>
-          <tr><td>"30대 수분크림 추천"</td><td>미노출 · 인용 출처 없음</td><td class="hi">3순위 등장 · 내 블로그 인용</td></tr>
+          <tr><td>"30대 수분크림 추천"</td><td>미노출</td><td class="hi">3순위 등장 · 내 블로그 인용</td></tr>
           <tr><td>"민감성 데일리 보습 크림 뭐가 좋아?"</td><td>미노출</td><td class="hi">후보 2번째 · 상세페이지 링크 인용</td></tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:6px">질문 5개 × AI 3곳을 같은 날 기준선으로 남겨 두면 변화가 숫자로 보여요.</p>
+      <p class="muted vc-cmp-note">* 질문은 브랜드명 없이. 질문 5개 × AI 3곳을 같은 날 기준선으로 남겨 두면 변화가 숫자로 보여요.</p>
 
-      <p class="muted" style="margin-top:14px; font-weight:800; color:var(--ink)">✔ 실전 체크 포인트</p>
-      <div class="s5-grid">
-        <div class="s5-point"><b>브랜드명은 빼고 묻기</b><span>추천 테스트 질문에는 내 브랜드명을 넣지 마세요. "브랜드명 + 제품명" 질문은 즉시 확인용, 카테고리·고민 질문 5개는 전/후 비교용이에요.</span></div>
-        <div class="s5-point"><b>같은 조건으로 3곳에서</b><span>ChatGPT·퍼플렉시티·제미나이를 새 대화창(시크릿 모드 권장)에서 같은 질문으로 봅니다. AI마다 답이 달라서 3곳 중 2곳 이상 확인이 필요해요.</span></div>
-        <div class="s5-point"><b>3회 이상 물어 평균 보기</b><span>같은 질문에도 AI 답변은 매번 조금씩 달라져요. 한 번의 결과로 단정하지 말고 3회 이상 물어 평균으로 판단하세요.</span></div>
-        <div class="s5-point"><b>날짜와 캡처는 필수</b><span>전/후 화면을 날짜와 함께 저장해 두세요. 기억이 아니라 캡처가 있어야 무엇이 바뀌었는지 정확히 보입니다.</span></div>
+      <p class="vc-head">✔ 실전 체크 포인트</p>
+      <div class="s5-grid vc-points">
+        <div class="s5-point"><b>브랜드명은 빼고 묻기</b><span>추천 질문에는 내 브랜드명을 넣지 마세요.<br>"브랜드명 + 제품명"은 즉시 확인용, 카테고리·고민 질문 5개는 전/후 비교용이에요.</span></div>
+        <div class="s5-point"><b>같은 조건으로 3곳에서</b><span>ChatGPT·퍼플렉시티·제미나이를 새 대화창(시크릿 모드 권장)에서 같은 질문으로 봅니다.<br>AI마다 답이 달라서 3곳 중 2곳 이상 확인해요.</span></div>
+        <div class="s5-point"><b>3회 이상 물어 평균 보기</b><span>같은 질문에도 AI 답변은 매번 조금씩 달라져요.<br>한 번의 결과로 단정하지 말고 3회 이상 물어 평균으로 판단하세요.</span></div>
+        <div class="s5-point"><b>날짜와 캡처는 필수</b><span>전/후 화면을 날짜와 함께 저장해 두세요.<br>기억이 아니라 캡처가 있어야 무엇이 바뀌었는지 정확히 보입니다.</span></div>
       </div>
 
-      <div class="s5-note">순서는 <b>즉시 확인 → 기준선 기록 → 반영 → 2~4주 후 재검증</b>. AI 답변에 반영되기까지 시간이 걸리니, 기준선은 코드를 넣기 전에 먼저 찍어 두는 게 좋아요.</div>
+      <div class="s5-note vc-note">순서는 <b>즉시 확인 → 기준선 기록 → 반영 → 2~4주 후 재검증</b>.<br>AI 답변에 반영되기까지 시간이 걸리니, 기준선은 코드를 넣기 전에 먼저 찍어 두는 게 좋아요.</div>
     </div>
   </section>
 
